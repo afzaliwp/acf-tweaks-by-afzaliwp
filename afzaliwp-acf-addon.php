@@ -3,7 +3,7 @@
  * Plugin Name:       AfzaliWP ACF Addon
  * Plugin URI:        https://afzaliwp.com
  * Description:       Modular extensions for Advanced Custom Fields. Turn each feature on or off from the AfzaliWP Addon screen under the ACF menu.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  advanced-custom-fields
@@ -29,7 +29,7 @@ namespace AfzaliWP\ACF_Addon;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AFZALIWP_ACF_ADDON_VERSION', '1.0.0' );
+define( 'AFZALIWP_ACF_ADDON_VERSION', '1.1.0' );
 define( 'AFZALIWP_ACF_ADDON_FILE', __FILE__ );
 define( 'AFZALIWP_ACF_ADDON_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AFZALIWP_ACF_ADDON_URL', plugin_dir_url( __FILE__ ) );

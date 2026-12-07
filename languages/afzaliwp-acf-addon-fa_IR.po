@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the AfzaliWP ACF Addon package.
 msgid ""
 msgstr ""
-"Project-Id-Version: AfzaliWP ACF Addon 1.0.0\n"
+"Project-Id-Version: AfzaliWP ACF Addon 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/afzaliwp/afzaliwp-acf-addon/issues\n"
 "POT-Creation-Date: 2026-12-07T14:32:00+03:30\n"
 "PO-Revision-Date: 2026-12-07T14:32:00+03:30\n"
@@ -33,6 +33,16 @@ msgstr "افزوده‌هایی ماژولار برای Advanced Custom Fields. 
 #. Author of the plugin
 msgid "Mohammad Afzali"
 msgstr "محمد افضلی"
+
+#. translators: %s: field type label.
+#, php-format
+msgid "%s fields cannot be stored inside a Serialized Group. Remove the field or move it out of the group."
+msgstr "فیلدهای %s را نمی‌توان داخل گروه سریالی‌شده ذخیره کرد. فیلد را حذف کنید یا از گروه خارج کنید."
+
+#. translators: %s: field type label.
+#, php-format
+msgid "%s fields cannot be stored inside a Serialized Group. The value was not saved."
+msgstr "فیلدهای %s را نمی‌توان داخل گروه سریالی‌شده ذخیره کرد. مقدار ذخیره نشد."
 
 msgid "(opens in a new tab)"
 msgstr "(در زبانهٔ جدید باز می‌شود)"
@@ -69,6 +79,9 @@ msgstr "افزونهٔ افضلی وردپرس"
 
 msgid "AfzaliWP — ACF Repeater"
 msgstr "افضلی وردپرس — تکرارگر ACF"
+
+msgid "An ACF Group field that stores every sub field value in one meta row instead of one row per sub field. Same editor and template tags, far fewer database writes."
+msgstr "فیلد گروه ACF که همهٔ مقادیر زیرفیلدها را به‌جای یک ردیف برای هر زیرفیلد، در یک ردیف فراداده ذخیره می‌کند. همان ویرایشگر و همان توابع قالب، با نوشتن‌های بسیار کمتر در پایگاه‌داده."
 
 msgid "Automatic / current object"
 msgstr "خودکار / آبجکت فعلی"
@@ -159,6 +172,12 @@ msgstr "ذخیره شد"
 msgid "Saving…"
 msgstr "در حال ذخیره…"
 
+msgid "Serialized Group"
+msgstr "گروه سریالی‌شده"
+
+msgid "Serialized Group Field"
+msgstr "فیلد گروه سریالی‌شده"
+
 msgid "Skip rows"
 msgstr "رد شدن از ردیف‌ها"
 
@@ -167,6 +186,9 @@ msgstr "با عرض پوزش، شما اجازهٔ دسترسی به این بر
 
 msgid "Source code"
 msgstr "کد منبع"
+
+msgid "Stores every sub field value together in one meta row instead of one row per sub field. Not queryable per sub field."
+msgstr "همهٔ مقادیر زیرفیلدها را یکجا در یک ردیف فراداده ذخیره می‌کند، به‌جای یک ردیف برای هر زیرفیلد. زیرفیلدها به‌صورت جداگانه قابل پرس‌وجو نیستند."
 
 msgid "The object holding the values, not the repeater name."
 msgstr "آبجکتی که مقادیر در آن ذخیره شده‌اند، نه نام تکرارگر."
@@ -182,6 +204,16 @@ msgstr "تکرارگر از فیلد هر برچسب پویا تشخیص داد�
 
 msgid "The setting could not be saved."
 msgstr "تنظیم ذخیره نشد."
+
+#. translators: %s: comma separated field type labels.
+#, php-format
+msgid "These sub field types are saved but have not been validated with Serialized Group yet: %s."
+msgstr "این انواع زیرفیلد ذخیره می‌شوند اما هنوز با گروه سریالی‌شده اعتبارسنجی نشده‌اند: %s."
+
+#. translators: %s: comma separated field type labels.
+#, php-format
+msgid "These sub field types store their own data and will not be saved: %s. Move them out of the Serialized Group."
+msgstr "این انواع زیرفیلد داده را جداگانه ذخیره می‌کنند و ذخیره نخواهند شد: %s. آن‌ها را از گروه سریالی‌شده خارج کنید."
 
 msgid "This feature cannot be turned on until its requirements are met."
 msgstr "این ویژگی تا برآورده شدن نیازمندی‌هایش قابل روشن کردن نیست."

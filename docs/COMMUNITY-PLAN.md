@@ -29,6 +29,10 @@ Ship free what others charge for. Every item below is one `Feature` class in
 
 Items 1+2 alone make this the only free plugin in the niche doing it.
 
+Shipped since the plan was written: **Serialized Group** field type (one meta row per
+group). Next for it: validate advanced sub field types and a reversible
+Group ⇄ Serialized Group migration command (see `docs/SERIALIZED-GROUP.md`).
+
 ## Audit of the original plugin → status in the addon
 
 | Gap (original `afzaliwp-acf-repeater-loop`) | Status |

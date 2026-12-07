@@ -6,6 +6,9 @@ never loaded.
 
 - **ACF Repeater Loop** — use ACF Repeater rows as the source of Elementor Pro
   Loop Grid / Loop Carousel, with Text, Image and URL dynamic tags for each subfield.
+- **Serialized Group** — an ACF Group field that stores every sub field value in
+  one meta row instead of one row per sub field. Same editor and template tags.
+  Details: [docs/SERIALIZED-GROUP.md](docs/SERIALIZED-GROUP.md).
 - English (default) and Farsi (`fa_IR`) translations.
 - Requires WordPress 6.5+, PHP 8.0+; Advanced Custom Fields (free or PRO) is a
   hard dependency declared through the `Requires Plugins` header.
@@ -21,6 +24,8 @@ includes/
     feature.php                   Feature contract
     abstract-feature.php          Defaults for bundled features
     manager.php                   Registry + on/off state (one autoloaded option)
+    serialized-group.php          Feature definition: registers the ACF field type
+    serialized-group/field.php    The field type (extends ACF's native Group)
     repeater-loop.php             Feature definition (cheap; defers Elementor work)
     repeater-loop/                Elementor-facing classes (loaded only when enabled)
       loop-skin.php  source.php  row-context.php  field-registry.php
@@ -37,8 +42,10 @@ assets/
   js/admin.js                     Tabs + switches, no dependencies
 languages/                        afzaliwp-acf-addon.pot + afzaliwp-acf-addon-fa_IR.po/.mo/.l10n.php
 bin/i18n.php                      POT / merge / compile without wp-cli
-tests/                            Standalone PHP tests + static page preview
+tests/                            Standalone PHP tests, static page preview,
+                                  integration test + benchmark (wp eval-file)
 docs/COMMUNITY-PLAN.md            Positioning and roadmap
+docs/SERIALIZED-GROUP.md          Serialized Group: technical plan, API matrix
 ```
 
 Autoloader rule: `AfzaliWP\ACF_Addon\Foo\Bar_Baz` → `includes/foo/bar-baz.php`
@@ -98,6 +105,11 @@ php tests/bootstrap-timing.php   # deferred boot + dependency guards
 php tests/context.php            # repeater row context stack
 php tests/dynamic-tags.php       # tags, preview controls, carousel bridge
 php tests/features.php           # registry, REST toggles, page render
+php tests/serialized-group.php   # Serialized Group storage logic (ACF stubs)
+
+# Against a real WordPress + ACF site (both clean up after themselves):
+wp eval-file tests/integration/serialized-group.php
+wp eval-file tests/benchmark/serialized-group.php 10 20 20
 php tests/preview.php /tmp/afza  # static HTML of the settings page for visual checks
 ```
 

@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the AfzaliWP ACF Addon package.
 msgid ""
 msgstr ""
-"Project-Id-Version: AfzaliWP ACF Addon 1.0.0\n"
+"Project-Id-Version: AfzaliWP ACF Addon 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/afzaliwp/afzaliwp-acf-addon/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,6 +29,16 @@ msgstr ""
 
 #. Author of the plugin
 msgid "Mohammad Afzali"
+msgstr ""
+
+#. translators: %s: field type label.
+#, php-format
+msgid "%s fields cannot be stored inside a Serialized Group. Remove the field or move it out of the group."
+msgstr ""
+
+#. translators: %s: field type label.
+#, php-format
+msgid "%s fields cannot be stored inside a Serialized Group. The value was not saved."
 msgstr ""
 
 msgid "(opens in a new tab)"
@@ -65,6 +75,9 @@ msgid "AfzaliWP Addon"
 msgstr ""
 
 msgid "AfzaliWP — ACF Repeater"
+msgstr ""
+
+msgid "An ACF Group field that stores every sub field value in one meta row instead of one row per sub field. Same editor and template tags, far fewer database writes."
 msgstr ""
 
 msgid "Automatic / current object"
@@ -156,6 +169,12 @@ msgstr ""
 msgid "Saving…"
 msgstr ""
 
+msgid "Serialized Group"
+msgstr ""
+
+msgid "Serialized Group Field"
+msgstr ""
+
 msgid "Skip rows"
 msgstr ""
 
@@ -163,6 +182,9 @@ msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
 msgid "Source code"
+msgstr ""
+
+msgid "Stores every sub field value together in one meta row instead of one row per sub field. Not queryable per sub field."
 msgstr ""
 
 msgid "The object holding the values, not the repeater name."
@@ -178,6 +200,16 @@ msgid "The repeater is detected from each dynamic tag field. Starts at 1. Click 
 msgstr ""
 
 msgid "The setting could not be saved."
+msgstr ""
+
+#. translators: %s: comma separated field type labels.
+#, php-format
+msgid "These sub field types are saved but have not been validated with Serialized Group yet: %s."
+msgstr ""
+
+#. translators: %s: comma separated field type labels.
+#, php-format
+msgid "These sub field types store their own data and will not be saved: %s. Move them out of the Serialized Group."
 msgstr ""
 
 msgid "This feature cannot be turned on until its requirements are met."

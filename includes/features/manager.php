@@ -24,6 +24,7 @@ final class Manager {
 	 */
 	private const DEFAULT_FEATURES = array(
 		Repeater_Loop::class,
+		Serialized_Group::class,
 	);
 
 	/**

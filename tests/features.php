@@ -35,8 +35,9 @@ namespace {
 	$manager = Manager::instance();
 
 	// Registry.
-	afza_test_assert( array( 'repeater-loop' ) === array_keys( $manager->all() ), 'bundled feature registered' );
-	afza_test_assert( $manager->is_enabled( 'repeater-loop' ), 'feature is enabled by default' );
+	afza_test_assert( array( 'repeater-loop', 'serialized-group' ) === array_keys( $manager->all() ), 'bundled features registered in order' );
+	afza_test_assert( $manager->is_enabled( 'repeater-loop' ) && $manager->is_enabled( 'serialized-group' ), 'features are enabled by default' );
+	afza_test_assert( $manager->is_active( 'serialized-group' ) && ! empty( afza_test_hooks()['acf/include_field_types'][10] ), 'serialized group needs only ACF, so it boots' );
 
 	// Without Elementor Pro the feature is enabled but cannot run, and nothing is hooked.
 	afza_test_assert( array( 'Elementor', 'Elementor Pro' ) === $manager->get( 'repeater-loop' )->missing_requirements(), 'requirements listed' );
@@ -88,7 +89,7 @@ namespace {
 	Page::instance()->render();
 	$html = ob_get_clean();
 
-	foreach ( array( '<div class="afza">', 'data-afza-tab="features"', 'data-afza-tab="about"', 'AfzaliWP Addon', 'ACF Repeater Loop', 'data-afza-switch', 'class="afza-dialog"', 'afzaliwp/afzaliwp-acf-addon', 'Version 1.0.0' ) as $needle ) {
+	foreach ( array( '<div class="afza">', 'data-afza-tab="features"', 'data-afza-tab="about"', 'AfzaliWP Addon', 'ACF Repeater Loop', 'Serialized Group Field', 'data-afza-switch', 'class="afza-dialog"', 'afzaliwp/afzaliwp-acf-addon', 'Version ' . AFZALIWP_ACF_ADDON_VERSION ) as $needle ) {
 		afza_test_assert( str_contains( $html, $needle ), 'page contains ' . $needle );
 	}
 	afza_test_assert( str_contains( $html, ' disabled=\'disabled\'' ), 'blocked switch is disabled' );

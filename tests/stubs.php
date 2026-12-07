@@ -19,6 +19,11 @@ namespace {
 		'enqueued'   => array(),
 		'inline'     => array(),
 		'fields'     => array(),
+		'meta'       => array(),
+		'errors'     => array(),
+		'did_wrong'  => array(),
+		'flush'      => array(),
+		'validated'  => array(),
 	);
 
 	/** @return array<string, array<int, array<int, callable>>> */
@@ -53,7 +58,20 @@ namespace {
 	function add_action( $hook, $callback, $priority = 10, $accepted_args = 1 ) { afza_test_hooks()[ $hook ][ $priority ][] = $callback; }
 	function add_filter( $hook, $callback, $priority = 10, $accepted_args = 1 ) { afza_test_hooks()[ $hook ][ $priority ][] = $callback; }
 	function remove_filter( $hook, $callback, $priority = 10 ) {}
-	function apply_filters( $hook, $value, ...$args ) { return $value; }
+	/** Runs the callbacks registered on a filter, lowest priority first (no variation magic). */
+	function apply_filters( $hook, $value, ...$args ) {
+		$hooks = afza_test_hooks();
+		if ( empty( $hooks[ $hook ] ) ) {
+			return $value;
+		}
+		ksort( $hooks[ $hook ] );
+		foreach ( $hooks[ $hook ] as $callbacks ) {
+			foreach ( $callbacks as $callback ) {
+				$value = $callback( $value, ...$args );
+			}
+		}
+		return $value;
+	}
 	function do_action( $hook, ...$args ) { afza_test_run_hook( $hook, ...$args ); }
 	function did_action( $hook ) { return ! empty( afza_test_hooks()[ $hook ] ) ? 1 : 0; }
 	function is_admin() { return ! empty( $GLOBALS['afza_test']['is_admin'] ); }

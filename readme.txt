@@ -3,7 +3,7 @@ Contributors: mohammadafzali
 Tags: acf, advanced custom fields, elementor, repeater, loop grid
 Requires at least: 6.5
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,7 @@ Every feature lives in its own class and is switched on or off from a single scr
 **Features**
 
 * **ACF Repeater Loop** – use ACF Repeater rows as the source of Elementor Pro Loop Grid and Loop Carousel, with dedicated dynamic tags (Text, Image, URL) for each subfield.
+* **Serialized Group** – an ACF Group that stores all sub field values in a single meta row instead of one row per sub field. Same editor and template tags, two database rows instead of dozens.
 
 Each feature checks its own requirements before it loads. If something is missing (for example Elementor Pro), the feature simply stays off and the screen tells you why.
 
@@ -39,6 +40,10 @@ Only if you are sure you are not using it. Anything built with a turned-off feat
 Please open an issue on the project GitHub: https://github.com/afzaliwp/afzaliwp-acf-addon
 
 == Changelog ==
+
+= 1.1.0 =
+
+* New feature: Serialized Group field type (`serialized_group`) – native Group behavior with single-row storage, nested groups supported, sub fields never write their own meta rows.
 
 = 1.0.0 =
 
