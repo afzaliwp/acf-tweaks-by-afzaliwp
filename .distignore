@@ -1,0 +1,12 @@
+# Development files excluded from wp.org release archives.
+.git
+.gitignore
+.distignore
+tests
+docs
+.phpcs.xml
+composer.json
+composer.lock
+node_modules
+vendor
+*.zip

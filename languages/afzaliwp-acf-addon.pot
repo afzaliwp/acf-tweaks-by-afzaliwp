@@ -1,0 +1,244 @@
+# Copyright (C) 2026 Mohammad Afzali
+# This file is distributed under the same license as the AfzaliWP ACF Addon package.
+msgid ""
+msgstr ""
+"Project-Id-Version: AfzaliWP ACF Addon 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/afzaliwp/afzaliwp-acf-addon/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: php bin/i18n.php\n"
+"X-Domain: afzaliwp-acf-addon\n"
+
+#. Plugin Name of the plugin
+msgid "AfzaliWP ACF Addon"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+msgid "https://afzaliwp.com"
+msgstr ""
+
+#. Description of the plugin
+msgid "Modular extensions for Advanced Custom Fields. Turn each feature on or off from the AfzaliWP Addon screen under the ACF menu."
+msgstr ""
+
+#. Author of the plugin
+msgid "Mohammad Afzali"
+msgstr ""
+
+msgid "(opens in a new tab)"
+msgstr ""
+
+msgid "ACF Options Page"
+msgstr ""
+
+msgid "ACF Repeater Loop"
+msgstr ""
+
+msgid "ACF Repeater — AfzaliWP"
+msgstr ""
+
+msgid "ACF Repeater — Image"
+msgstr ""
+
+msgid "ACF Repeater — Text"
+msgstr ""
+
+msgid "ACF Repeater — URL"
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "Addon sections"
+msgstr ""
+
+msgid "Advanced Custom Fields"
+msgstr ""
+
+msgid "AfzaliWP Addon"
+msgstr ""
+
+msgid "AfzaliWP — ACF Repeater"
+msgstr ""
+
+msgid "Automatic / current object"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Changelog"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Could not save. Please try again."
+msgstr ""
+
+msgid "Custom ACF object ID"
+msgstr ""
+
+msgid "Custom object ID / key"
+msgstr ""
+
+msgid "Donate"
+msgstr ""
+
+msgid "Elementor preview object"
+msgstr ""
+
+msgid "Extensions for Advanced Custom Fields"
+msgstr ""
+
+msgid "Features"
+msgstr ""
+
+msgid "Feedback"
+msgstr ""
+
+msgid "GNU General Public License v2.0 or later"
+msgstr ""
+
+msgid "GitHub"
+msgstr ""
+
+msgid "In use"
+msgstr ""
+
+msgid "Independent WordPress developer behind AfzaliWP."
+msgstr ""
+
+msgid "License"
+msgstr ""
+
+msgid "Not sure whether you use a feature? Leave it on."
+msgstr ""
+
+msgid "Preview repeater stored on"
+msgstr ""
+
+msgid "Preview row number"
+msgstr ""
+
+msgid "Project"
+msgstr ""
+
+msgid "Repeater field"
+msgstr ""
+
+msgid "Repeater stored on"
+msgstr ""
+
+msgid "Report an issue"
+msgstr ""
+
+msgid "Requires"
+msgstr ""
+
+#. translators: %s: list of missing requirements.
+#, php-format
+msgid "Requires %s"
+msgstr ""
+
+msgid "Reverse ACF order"
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Skip rows"
+msgstr ""
+
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+msgid "Source code"
+msgstr ""
+
+msgid "The object holding the values, not the repeater name."
+msgstr ""
+
+msgid "The object holding the values, not the repeater name. Examples: page ID 123, term_45, product_cat_45, user_7, or option."
+msgstr ""
+
+msgid "The old “AfzaliWP ACF Repeater Loop” plugin is still active. Deactivate it first."
+msgstr ""
+
+msgid "The repeater is detected from each dynamic tag field. Starts at 1. Click Apply below."
+msgstr ""
+
+msgid "The setting could not be saved."
+msgstr ""
+
+msgid "This feature cannot be turned on until its requirements are met."
+msgstr ""
+
+msgid "This feature is in use on your site. Turning it off stops everything you built with it until you turn it back on."
+msgstr ""
+
+msgid "Turn off"
+msgstr ""
+
+#. translators: %s: feature name.
+#, php-format
+msgid "Turn off “%s”?"
+msgstr ""
+
+msgid "Turn on what you need. Everything else stays unloaded."
+msgstr ""
+
+msgid "Turning off a feature that you have already used on this site stops everything you built with it. If you are not sure, do not turn it off."
+msgstr ""
+
+msgid "Unknown feature."
+msgstr ""
+
+msgid "Use ACF Repeater rows as the source of Elementor Pro Loop Grid and Loop Carousel, with dedicated dynamic tags for every subfield."
+msgstr ""
+
+msgid "Use AfzaliWP ACF Repeater dynamic tags inside the Loop Item. For archive previews, select a sample archive in Elementor Preview Settings."
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+#. translators: %s: version number.
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+msgid "We could not find this feature in use on your site, but that check can miss things. If you are not sure whether you use it, turning it off is not safe."
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "Where ACF saved the preview values. Usually use the category, post, or page selected in Elementor Preview Settings."
+msgstr ""
+
+msgid "Where ACF saved the repeater values. Automatic uses the current category, Shop page, post, or page."
+msgstr ""
+
+msgid "Which repeater field to read from the location selected above."
+msgstr ""
+
+msgid "Who builds AfzaliWP Addon and where the project lives."
+msgstr ""
+
+#. translators: 1: WordPress version, 2: PHP version.
+#, php-format
+msgid "WordPress %1$s+ and PHP %2$s+"
+msgstr ""
+
+msgid "needs Advanced Custom Fields to be installed and active."
+msgstr ""

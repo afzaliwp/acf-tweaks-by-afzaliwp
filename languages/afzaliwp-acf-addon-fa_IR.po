@@ -1,0 +1,247 @@
+# Translation of the AfzaliWP ACF Addon plugin (Farsi / Persian).
+# Copyright (C) 2026 Mohammad Afzali
+# This file is distributed under the same license as the AfzaliWP ACF Addon package.
+msgid ""
+msgstr ""
+"Project-Id-Version: AfzaliWP ACF Addon 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/afzaliwp/afzaliwp-acf-addon/issues\n"
+"POT-Creation-Date: 2026-12-07T14:32:00+03:30\n"
+"PO-Revision-Date: 2026-12-07T14:32:00+03:30\n"
+"Last-Translator: Mohammad Afzali\n"
+"Language-Team: Language fa\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n==0 || n==1);\n"
+"X-Generator: php bin/i18n.php\n"
+"X-Domain: afzaliwp-acf-addon\n"
+
+#. Plugin Name of the plugin
+msgid "AfzaliWP ACF Addon"
+msgstr "افزونهٔ ACF افضلی وردپرس"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+msgid "https://afzaliwp.com"
+msgstr "https://afzaliwp.com"
+
+#. Description of the plugin
+msgid "Modular extensions for Advanced Custom Fields. Turn each feature on or off from the AfzaliWP Addon screen under the ACF menu."
+msgstr "افزوده‌هایی ماژولار برای Advanced Custom Fields. هر ویژگی را از صفحهٔ «افزونهٔ افضلی وردپرس» در منوی ACF روشن یا خاموش کنید."
+
+#. Author of the plugin
+msgid "Mohammad Afzali"
+msgstr "محمد افضلی"
+
+msgid "(opens in a new tab)"
+msgstr "(در زبانهٔ جدید باز می‌شود)"
+
+msgid "ACF Options Page"
+msgstr "صفحهٔ گزینه‌های ACF"
+
+msgid "ACF Repeater Loop"
+msgstr "حلقهٔ تکرارگر ACF"
+
+msgid "ACF Repeater — AfzaliWP"
+msgstr "تکرارگر ACF — افضلی وردپرس"
+
+msgid "ACF Repeater — Image"
+msgstr "تکرارگر ACF — تصویر"
+
+msgid "ACF Repeater — Text"
+msgstr "تکرارگر ACF — متن"
+
+msgid "ACF Repeater — URL"
+msgstr "تکرارگر ACF — نشانی"
+
+msgid "About"
+msgstr "درباره"
+
+msgid "Addon sections"
+msgstr "بخش‌های افزونه"
+
+msgid "Advanced Custom Fields"
+msgstr "Advanced Custom Fields"
+
+msgid "AfzaliWP Addon"
+msgstr "افزونهٔ افضلی وردپرس"
+
+msgid "AfzaliWP — ACF Repeater"
+msgstr "افضلی وردپرس — تکرارگر ACF"
+
+msgid "Automatic / current object"
+msgstr "خودکار / آبجکت فعلی"
+
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Changelog"
+msgstr "ثبت تغییرات"
+
+msgid "Contact"
+msgstr "تماس"
+
+msgid "Could not save. Please try again."
+msgstr "ذخیره انجام نشد. لطفاً دوباره تلاش کنید."
+
+msgid "Custom ACF object ID"
+msgstr "شناسهٔ آبجکت دلخواه ACF"
+
+msgid "Custom object ID / key"
+msgstr "شناسه / کلید دلخواه آبجکت"
+
+msgid "Donate"
+msgstr "حمایت مالی"
+
+msgid "Elementor preview object"
+msgstr "آبجکت پیش‌نمایش المنتور"
+
+msgid "Extensions for Advanced Custom Fields"
+msgstr "افزوده‌هایی برای Advanced Custom Fields"
+
+msgid "Features"
+msgstr "ویژگی‌ها"
+
+msgid "Feedback"
+msgstr "بازخورد"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "گواهی‌نامهٔ عمومی همگانی گنو، نسخهٔ ۲٫۰ یا بالاتر"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "In use"
+msgstr "در حال استفاده"
+
+msgid "Independent WordPress developer behind AfzaliWP."
+msgstr "توسعه‌دهندهٔ مستقل وردپرس و خالق افضلی وردپرس."
+
+msgid "License"
+msgstr "گواهی‌نامه"
+
+msgid "Not sure whether you use a feature? Leave it on."
+msgstr "مطمئن نیستید از ویژگی‌ای استفاده می‌کنید؟ روشنش بگذارید."
+
+msgid "Preview repeater stored on"
+msgstr "محل ذخیرهٔ تکرارگر پیش‌نمایش"
+
+msgid "Preview row number"
+msgstr "شمارهٔ ردیف پیش‌نمایش"
+
+msgid "Project"
+msgstr "پروژه"
+
+msgid "Repeater field"
+msgstr "فیلد تکرارگر"
+
+msgid "Repeater stored on"
+msgstr "محل ذخیرهٔ تکرارگر"
+
+msgid "Report an issue"
+msgstr "گزارش مشکل"
+
+msgid "Requires"
+msgstr "نیازمندی‌ها"
+
+#. translators: %s: list of missing requirements.
+#, php-format
+msgid "Requires %s"
+msgstr "نیازمند %s"
+
+msgid "Reverse ACF order"
+msgstr "ترتیب معکوس ACF"
+
+msgid "Saved"
+msgstr "ذخیره شد"
+
+msgid "Saving…"
+msgstr "در حال ذخیره…"
+
+msgid "Skip rows"
+msgstr "رد شدن از ردیف‌ها"
+
+msgid "Sorry, you are not allowed to access this page."
+msgstr "با عرض پوزش، شما اجازهٔ دسترسی به این برگه را ندارید."
+
+msgid "Source code"
+msgstr "کد منبع"
+
+msgid "The object holding the values, not the repeater name."
+msgstr "آبجکتی که مقادیر در آن ذخیره شده‌اند، نه نام تکرارگر."
+
+msgid "The object holding the values, not the repeater name. Examples: page ID 123, term_45, product_cat_45, user_7, or option."
+msgstr "آبجکتی که مقادیر در آن ذخیره شده‌اند، نه نام تکرارگر. نمونه‌ها: شناسهٔ برگهٔ 123، term_45، product_cat_45، user_7 یا option."
+
+msgid "The old “AfzaliWP ACF Repeater Loop” plugin is still active. Deactivate it first."
+msgstr "افزونهٔ قدیمی «AfzaliWP ACF Repeater Loop» هنوز فعال است. ابتدا آن را غیرفعال کنید."
+
+msgid "The repeater is detected from each dynamic tag field. Starts at 1. Click Apply below."
+msgstr "تکرارگر از فیلد هر برچسب پویا تشخیص داده می‌شود. از ۱ شروع می‌شود. سپس پایین روی «اعمال» کلیک کنید."
+
+msgid "The setting could not be saved."
+msgstr "تنظیم ذخیره نشد."
+
+msgid "This feature cannot be turned on until its requirements are met."
+msgstr "این ویژگی تا برآورده شدن نیازمندی‌هایش قابل روشن کردن نیست."
+
+msgid "This feature is in use on your site. Turning it off stops everything you built with it until you turn it back on."
+msgstr "این ویژگی هم‌اکنون در سایت شما در حال استفاده است. خاموش کردن آن، هر چه با آن ساخته‌اید را تا روشن کردن دوباره‌اش از کار می‌اندازد."
+
+msgid "Turn off"
+msgstr "خاموش کردن"
+
+#. translators: %s: feature name.
+#, php-format
+msgid "Turn off “%s”?"
+msgstr "خاموش کردن «%s»؟"
+
+msgid "Turn on what you need. Everything else stays unloaded."
+msgstr "آنچه لازم دارید را روشن کنید. بقیه بارگذاری نمی‌شوند."
+
+msgid "Turning off a feature that you have already used on this site stops everything you built with it. If you are not sure, do not turn it off."
+msgstr "خاموش کردن ویژگی‌ای که پیش‌تر در این سایت از آن استفاده کرده‌اید، هر چه با آن ساخته‌اید را از کار می‌اندازد. اگر مطمئن نیستید، خاموشش نکنید."
+
+msgid "Unknown feature."
+msgstr "ویژگی ناشناخته است."
+
+msgid "Use ACF Repeater rows as the source of Elementor Pro Loop Grid and Loop Carousel, with dedicated dynamic tags for every subfield."
+msgstr "ردیف‌های تکرارگر ACF را منبع «شبکهٔ حلقه» و «کاروسل حلقهٔ» المنتور پرو کنید؛ برای هر زیرفیلد برچسب پویای اختصاصی در دسترس است."
+
+msgid "Use AfzaliWP ACF Repeater dynamic tags inside the Loop Item. For archive previews, select a sample archive in Elementor Preview Settings."
+msgstr "از برچسب‌های پویای «تکرارگر ACF افضلی وردپرس» در آیتم حلقه استفاده کنید. برای پیش‌نمایش آرشیوها، یک آرشیو نمونه در «تنظیمات پیش‌نمایش» المنتور انتخاب کنید."
+
+msgid "Version"
+msgstr "نگارش"
+
+#. translators: %s: version number.
+#, php-format
+msgid "Version %s"
+msgstr "نگارش %s"
+
+msgid "We could not find this feature in use on your site, but that check can miss things. If you are not sure whether you use it, turning it off is not safe."
+msgstr "استفاده از این ویژگی در سایت شما پیدا نشد، اما این بررسی ممکن است چیزی را از قلم بیندازد. اگر مطمئن نیستید از آن استفاده می‌کنید، خاموش کردن آن ایمن نیست."
+
+msgid "Website"
+msgstr "وب‌سایت"
+
+msgid "Where ACF saved the preview values. Usually use the category, post, or page selected in Elementor Preview Settings."
+msgstr "جایی که ACF مقادیر پیش‌نمایش را ذخیره کرده است. معمولاً همان دسته، نوشته یا برگه‌ای که در «تنظیمات پیش‌نمایش» المنتور انتخاب کرده‌اید."
+
+msgid "Where ACF saved the repeater values. Automatic uses the current category, Shop page, post, or page."
+msgstr "جایی که ACF مقادیر تکرارگر را ذخیره کرده است. حالت خودکار از دستهٔ فعلی، صفحهٔ فروشگاه، نوشته یا برگه استفاده می‌کند."
+
+msgid "Which repeater field to read from the location selected above."
+msgstr "کدام فیلد تکرارگر از مکان انتخاب‌شده در بالا خوانده شود."
+
+msgid "Who builds AfzaliWP Addon and where the project lives."
+msgstr "سازندهٔ افزونهٔ افضلی وردپرس و محل پروژه را بشناسید."
+
+#. translators: 1: WordPress version, 2: PHP version.
+#, php-format
+msgid "WordPress %1$s+ and PHP %2$s+"
+msgstr "وردپرس %1$s+ و PHP %2$s+"
+
+msgid "needs Advanced Custom Fields to be installed and active."
+msgstr "برای کار کردن به نصب و فعال بودن Advanced Custom Fields نیاز دارد."

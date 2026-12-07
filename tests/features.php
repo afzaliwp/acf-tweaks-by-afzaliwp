@@ -1,0 +1,114 @@
+<?php
+/**
+ * Feature manager, REST toggles and settings page render.
+ *
+ * Run: php tests/features.php
+ */
+
+namespace {
+	require __DIR__ . '/stubs.php';
+	require __DIR__ . '/stubs-acf.php';
+
+	$GLOBALS['afza_test']['fields'] = array(
+		'field_repeater' => array(
+			'key'        => 'field_repeater',
+			'label'      => 'Slides',
+			'type'       => 'repeater',
+			'sub_fields' => array(
+				array( 'key' => 'field_image', 'name' => 'image', 'label' => 'Image', 'type' => 'image' ),
+			),
+		),
+		'field_image'    => array( 'key' => 'field_image', 'name' => 'image', 'label' => 'Image', 'type' => 'image' ),
+	);
+
+	require dirname( __DIR__ ) . '/afzaliwp-acf-addon.php';
+
+	use AfzaliWP\ACF_Addon\Admin\Page;
+	use AfzaliWP\ACF_Addon\Features\Manager;
+	use AfzaliWP\ACF_Addon\Plugin;
+	use AfzaliWP\ACF_Addon\Rest\Features_Controller;
+
+	afza_test_assert( empty( afza_test_hooks()['rest_api_init'] ), 'nothing should be wired before plugins_loaded' );
+
+	afza_test_run_hook( 'plugins_loaded' );
+
+	$manager = Manager::instance();
+
+	// Registry.
+	afza_test_assert( array( 'repeater-loop' ) === array_keys( $manager->all() ), 'bundled feature registered' );
+	afza_test_assert( $manager->is_enabled( 'repeater-loop' ), 'feature is enabled by default' );
+
+	// Without Elementor Pro the feature is enabled but cannot run, and nothing is hooked.
+	afza_test_assert( array( 'Elementor', 'Elementor Pro' ) === $manager->get( 'repeater-loop' )->missing_requirements(), 'requirements listed' );
+	afza_test_assert( ! $manager->is_active( 'repeater-loop' ), 'feature is not active without requirements' );
+	afza_test_assert( empty( afza_test_hooks()['elementor/init'] ), 'no elementor/init hook without requirements' );
+	afza_test_assert( ! class_exists( 'AfzaliWP\ACF_Addon\Features\Repeater_Loop\Loop_Skin', false ), 'Elementor classes not loaded' );
+
+	// With Elementor Pro available the feature boots and stays lazy until elementor/init.
+	define( 'ELEMENTOR_VERSION', '4.0.0' );
+	define( 'ELEMENTOR_PRO_VERSION', '4.0.0' );
+	$fresh = afza_test_fresh( Manager::class );
+	afza_test_assert( array() === $fresh->get( 'repeater-loop' )->missing_requirements(), 'requirements met' );
+	$fresh->boot();
+	afza_test_assert( ! empty( afza_test_hooks()['elementor/init'][20] ), 'elementor/init initializer registered' );
+	afza_test_assert( ! class_exists( 'AfzaliWP\ACF_Addon\Features\Repeater_Loop\Loop_Skin', false ), 'Elementor classes still deferred' );
+
+	// Usage detection is cached and only scans meta once.
+	$GLOBALS['afza_test']['found_post'] = '42';
+	afza_test_assert( $fresh->get( 'repeater-loop' )->in_use(), 'usage detected' );
+	afza_test_assert( $fresh->get( 'repeater-loop' )->in_use(), 'usage cached' );
+	afza_test_assert( 1 === count( $GLOBALS['wpdb']->like_calls ), 'meta scanned once' );
+	$GLOBALS['afza_test']['found_post'] = null;
+
+	// REST routes.
+	afza_test_run_hook( 'rest_api_init' );
+	$route = $GLOBALS['afza_test']['routes']['afzaliwp-acf-addon/v1/features/(?P<id>[a-z0-9_-]+)'] ?? null;
+	afza_test_assert( null !== $route && 2 === count( $route ), 'read + write routes registered' );
+
+	$controller = Features_Controller::instance();
+	$request    = new WP_REST_Request( array( 'id' => 'repeater-loop', 'enabled' => false ) );
+
+	$result = $controller->update_item( $request );
+	afza_test_assert( false === $result['enabled'] && false === $result['active'], 'turn off returns false' );
+	afza_test_assert( array( 'repeater-loop' => false ) === $GLOBALS['afza_test']['options'][ Plugin::OPTION ], 'state persisted' );
+	afza_test_assert( ! $manager->is_enabled( 'repeater-loop' ), 'manager sees the new state' );
+
+	$request['enabled'] = true;
+	$result             = $controller->update_item( $request );
+	afza_test_assert( 'afzaliwp_acf_addon_requirements' === $result->get_error_code(), 'cannot enable while requirements are missing' );
+	afza_test_assert( 409 === $result->get_error_data()['status'], '409 for blocked enable' );
+
+	$request['id']      = 'nope';
+	$result             = $controller->update_item( $request );
+	afza_test_assert( 'afzaliwp_acf_addon_unknown_feature' === $result->get_error_code(), 'unknown feature rejected' );
+
+	// Page render smoke test (admin context).
+	$GLOBALS['afza_test']['is_admin'] = true;
+	ob_start();
+	Page::instance()->render();
+	$html = ob_get_clean();
+
+	foreach ( array( '<div class="afza">', 'data-afza-tab="features"', 'data-afza-tab="about"', 'AfzaliWP Addon', 'ACF Repeater Loop', 'data-afza-switch', 'class="afza-dialog"', 'afzaliwp/afzaliwp-acf-addon', 'Version 1.0.0' ) as $needle ) {
+		afza_test_assert( str_contains( $html, $needle ), 'page contains ' . $needle );
+	}
+	afza_test_assert( str_contains( $html, ' disabled=\'disabled\'' ), 'blocked switch is disabled' );
+	afza_test_assert( str_contains( $html, 'Requires Elementor' ), 'requirements shown in UI' );
+
+	// Core's notice mover (common.js) relocates every .notice after hr.wp-header-end,
+	// or after the first ".wrap h1 / .wrap h2". The page offers neither, so notices
+	// stay where WordPress printed them: above the header.
+	$html = ltrim( $html );
+	afza_test_assert( str_starts_with( $html, '<div class="afza">' ), 'root wrapper is not a .wrap' );
+	afza_test_assert( ! str_contains( $html, 'wp-header-end' ), 'no core notice anchor on the page' );
+	afza_test_assert( ! preg_match( '#class="[^"]*\bwrap\b[^"]*"[^>]*>\s*<h[12]#', $html ), 'no .wrap heading core could anchor notices to' );
+	afza_test_assert( 1 === preg_match( '#^<div class="afza">\s*<h1 class="afza-header">.*</h1>\s*<div class="afza-layout">#s', $html ), 'h1 opens the wrapper, layout follows' );
+
+	// Built-in WP dependency: activation is refused while ACF is missing or inactive.
+	$headers = get_file_data( AFZALIWP_ACF_ADDON_FILE, array( 'requires_plugins' => 'Requires Plugins' ) );
+	afza_test_assert( 'advanced-custom-fields' === $headers['requires_plugins'], 'Requires Plugins header targets ACF' );
+
+	// WordPress only just-in-time loads {domain}-{locale}.mo from Domain Path.
+	afza_test_assert( is_file( dirname( __DIR__ ) . '/languages/afzaliwp-acf-addon-fa_IR.mo' ), 'translation file is named {domain}-{locale}.mo' );
+
+	echo "OK features, REST and page render\n";
+}

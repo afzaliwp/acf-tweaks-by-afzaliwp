@@ -1,0 +1,553 @@
+/**
+ * AfzaliWP ACF Addon — settings page.
+ *
+ * Brand colors come straight from the logo: purple #611dd0 → blue #1f47e4.
+ * The gradient is used in exactly one place (active tab bar); everything else
+ * uses the solid midpoint #4038dc. Logical properties only, so RTL (Farsi)
+ * needs no separate stylesheet.
+ */
+
+.afza {
+	--afza-purple: #611dd0;
+	--afza-blue: #1f47e4;
+	--afza-indigo: #4038dc;
+	--afza-indigo-dark: #352dc4;
+	--afza-tint: #f2f0fd;
+	--afza-ink: #1d2327;
+	--afza-text: #3c434a;
+	--afza-muted: #646970;
+	--afza-line: #dcdcde;
+	--afza-line-soft: #eeeef0;
+	--afza-surface: #fff;
+	--afza-subtle: #f6f7f7;
+	--afza-switch-off: #a7aaad;
+	--afza-ok: #0a6b3d;
+	--afza-ok-bg: #edfaef;
+	--afza-ok-line: #b8e6c1;
+	--afza-warn: #8a5a00;
+	--afza-warn-bg: #fcf3e7;
+	--afza-warn-line: #f0d3a4;
+	--afza-warn-bar: #dba617;
+
+	max-width: 1120px;
+	/* Same box as the core .wrap, in logical properties so RTL mirrors itself. */
+	margin-block: 16px 20px;
+	margin-inline: 2px 20px;
+	color: var(--afza-text);
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.afza *,
+.afza *::before,
+.afza *::after { box-sizing: border-box; }
+
+.afza h1,
+.afza h2,
+.afza h3 { color: var(--afza-ink); letter-spacing: -0.01em; }
+
+.afza a:focus-visible,
+.afza button:focus-visible,
+.afza .afza-panel:focus-visible {
+	outline: 2px solid var(--afza-indigo);
+	outline-offset: 2px;
+}
+
+/* Header ------------------------------------------------------------------
+ * The page root is not a .wrap and has no hr.wp-header-end, so core's notice
+ * mover (common.js) finds no target and leaves notices above this header. */
+
+.afza h1.afza-header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 0 0 20px;
+	padding: 0;
+}
+
+.afza-header__logo {
+	display: block;
+	flex: none;
+	width: 72px;
+	height: 42px;
+}
+
+.afza-header__text {
+	display: block;
+	min-width: 0;
+}
+
+.afza-header__title {
+	display: block;
+	font-size: 23px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--afza-ink);
+	letter-spacing: -0.01em;
+}
+
+.afza-header__sub {
+	display: block;
+	margin: 4px 0 0;
+	font-size: 13px;
+	font-weight: 400;
+	color: var(--afza-muted);
+}
+
+.afza-header__sep { margin-inline: 6px; }
+
+/* Layout: tab rail on the inline-start side, panel next to it ------------ */
+
+.afza-layout {
+	display: grid;
+	grid-template-columns: 208px minmax(0, 1fr);
+	overflow: hidden;
+	background: var(--afza-surface);
+	border: 1px solid var(--afza-line);
+	border-radius: 8px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.afza-tabs {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 12px 0;
+	background: var(--afza-subtle);
+	border-inline-end: 1px solid var(--afza-line);
+}
+
+.afza-tab {
+	position: relative;
+	display: block;
+	padding: 10px 18px;
+	color: var(--afza-muted);
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.afza-tab:hover,
+.afza-tab:focus-visible {
+	color: var(--afza-ink);
+	background: rgba(0, 0, 0, 0.03);
+}
+
+.afza-tab.is-active {
+	color: var(--afza-ink);
+	font-weight: 600;
+	background: var(--afza-surface);
+}
+
+.afza-tab.is-active::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	top: 10px;
+	bottom: 10px;
+	width: 3px;
+	background: linear-gradient(180deg, var(--afza-purple), var(--afza-blue));
+	border-start-end-radius: 3px;
+	border-end-end-radius: 3px;
+}
+
+.afza-panel {
+	min-width: 0;
+	padding: 24px 28px 28px;
+}
+
+.afza-panel[hidden] { display: none; }
+
+.afza-panel__title {
+	margin: 0 0 4px;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.afza-panel__intro {
+	margin: 0 0 20px;
+	color: var(--afza-muted);
+}
+
+/* Notice ------------------------------------------------------------------ */
+
+.afza-notice {
+	display: flex;
+	gap: 12px;
+	margin: 0 0 20px;
+	padding: 12px 14px;
+	color: var(--afza-warn);
+	background: var(--afza-warn-bg);
+	border: 1px solid var(--afza-warn-line);
+	border-inline-start: 4px solid var(--afza-warn-bar);
+	border-radius: 6px;
+}
+
+.afza-notice .dashicons {
+	flex: none;
+	margin-top: 2px;
+	color: var(--afza-warn-bar);
+}
+
+.afza-notice strong { color: var(--afza-ink); }
+.afza-notice p { margin: 2px 0 0; }
+
+/* Feature list ------------------------------------------------------------ */
+
+.afza-features {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid var(--afza-line);
+	border-radius: 8px;
+}
+
+.afza-feature {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr) auto;
+	gap: 16px;
+	align-items: start;
+	padding: 18px 20px;
+	transition: background-color 0.15s ease;
+}
+
+.afza-feature + .afza-feature { border-top: 1px solid var(--afza-line-soft); }
+
+.afza-feature.is-saving { background: var(--afza-subtle); }
+
+.afza-feature__icon {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	color: var(--afza-indigo);
+	background: var(--afza-tint);
+	border-radius: 10px;
+}
+
+.afza-feature__title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.afza-feature__desc {
+	max-width: 62ch;
+	margin: 4px 0 0;
+	color: var(--afza-muted);
+}
+
+.afza-feature__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 10px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.afza-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 1px 8px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.7;
+	border: 1px solid transparent;
+	border-radius: 999px;
+}
+
+.afza-pill .dashicons {
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+	line-height: 1;
+}
+
+.afza-pill--use {
+	color: var(--afza-ok);
+	background: var(--afza-ok-bg);
+	border-color: var(--afza-ok-line);
+}
+
+.afza-pill--warn {
+	color: var(--afza-warn);
+	background: var(--afza-warn-bg);
+	border-color: var(--afza-warn-line);
+}
+
+.afza-pill--warn .dashicons { color: var(--afza-warn-bar); }
+
+.afza-feature__control {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding-top: 7px;
+}
+
+.afza-feature__status {
+	min-width: 0;
+	font-size: 12px;
+	color: var(--afza-muted);
+}
+
+/* Switch ------------------------------------------------------------------
+ * WP forms.css styles input[type="checkbox"] with (0,2,1)+ specificity, so the
+ * selectors here are deliberately prefixed to win without !important. */
+
+.afza input.afza-switch,
+.afza input.afza-switch[type="checkbox"] {
+	-webkit-appearance: none;
+	appearance: none;
+	position: relative;
+	display: block;
+	flex: none;
+	width: 42px;
+	height: 24px;
+	min-width: 42px;
+	margin: 0;
+	padding: 0;
+	cursor: pointer;
+	background: var(--afza-switch-off);
+	border: none;
+	border-radius: 999px;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+	transition: background-color 0.15s ease;
+}
+
+.afza input.afza-switch::before,
+.afza input.afza-switch[type="checkbox"]::before {
+	content: "";
+	float: none;
+	display: block;
+	position: absolute;
+	top: 3px;
+	inset-inline-start: 3px;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	background: #fff;
+	border-radius: 50%;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+	transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.afza input.afza-switch[type="checkbox"]:checked {
+	background: var(--afza-indigo);
+	border-color: var(--afza-indigo);
+}
+
+.afza input.afza-switch[type="checkbox"]:checked::before {
+	content: "";
+	transform: translateX(18px);
+}
+
+[dir="rtl"] .afza input.afza-switch[type="checkbox"]:checked::before { transform: translateX(-18px); }
+
+.afza input.afza-switch[type="checkbox"]:hover:not(:disabled) { background: #8c8f94; }
+.afza input.afza-switch[type="checkbox"]:checked:hover:not(:disabled) { background: var(--afza-indigo-dark); }
+
+.afza input.afza-switch[type="checkbox"]:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--afza-indigo);
+}
+
+.afza input.afza-switch[type="checkbox"]:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+/* Dialog ------------------------------------------------------------------ */
+
+.afza-dialog {
+	width: min(420px, calc(100vw - 32px));
+	padding: 0;
+	color: var(--afza-text);
+	font: inherit;
+	border: none;
+	border-radius: 10px;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+
+.afza-dialog::backdrop { background: rgba(29, 35, 39, 0.45); }
+
+.afza-dialog__title {
+	margin: 0;
+	padding: 20px 22px 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.afza-dialog__message {
+	margin: 8px 22px 0;
+}
+
+.afza-dialog__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 20px 22px 22px;
+}
+
+.afza-dialog__confirm.button-primary {
+	background: var(--afza-indigo);
+	border-color: var(--afza-indigo);
+	color: #fff;
+}
+
+.afza-dialog__confirm.button-primary:hover,
+.afza-dialog__confirm.button-primary:focus {
+	background: var(--afza-indigo-dark);
+	border-color: var(--afza-indigo-dark);
+	color: #fff;
+}
+
+/* About tab --------------------------------------------------------------- */
+
+.afza-card {
+	padding: 20px 22px;
+	border: 1px solid var(--afza-line);
+	border-radius: 8px;
+}
+
+.afza-card + .afza-card { margin-top: 16px; }
+
+.afza-card__title {
+	margin: 0 0 14px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.afza-developer {
+	display: flex;
+	gap: 22px;
+	align-items: flex-start;
+}
+
+.afza-developer__logo {
+	flex: none;
+	width: 120px;
+	height: auto;
+}
+
+.afza-developer__name {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.afza-developer__tagline {
+	margin: 4px 0 0;
+	color: var(--afza-muted);
+}
+
+.afza-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.afza-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 5px 10px;
+	color: var(--afza-text);
+	font-weight: 500;
+	text-decoration: none;
+	background: var(--afza-surface);
+	border: 1px solid var(--afza-line);
+	border-radius: 6px;
+	transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.afza-link:hover,
+.afza-link:focus-visible {
+	color: var(--afza-indigo);
+	border-color: var(--afza-indigo);
+}
+
+.afza-link .dashicons,
+.afza-link__icon {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	color: var(--afza-indigo);
+}
+
+.afza-facts {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 8px 24px;
+	margin: 0;
+}
+
+.afza-facts dt { color: var(--afza-muted); }
+.afza-facts dd { margin: 0; color: var(--afza-ink); }
+
+.afza-facts a {
+	color: var(--afza-indigo);
+	text-decoration: none;
+}
+
+.afza-facts a:hover,
+.afza-facts a:focus-visible { text-decoration: underline; }
+
+/* Narrow screens: rail becomes a horizontal strip ------------------------ */
+
+@media (max-width: 782px) {
+	.afza-layout { grid-template-columns: 1fr; }
+
+	.afza-tabs {
+		flex-direction: row;
+		padding: 0;
+		overflow-x: auto;
+		border-inline-end: 0;
+		border-bottom: 1px solid var(--afza-line);
+	}
+
+	.afza-tab {
+		padding: 12px 14px;
+		white-space: nowrap;
+	}
+
+	.afza-tab.is-active {
+		background: transparent;
+	}
+
+	.afza-tab.is-active::before {
+		inset-inline: 0;
+		top: auto;
+		bottom: 0;
+		width: auto;
+		height: 3px;
+		border-radius: 0;
+	}
+
+	.afza-panel { padding: 20px 16px 24px; }
+
+	.afza-feature {
+		grid-template-columns: 40px minmax(0, 1fr);
+		gap: 12px;
+		padding: 16px;
+	}
+
+	.afza-feature__control {
+		grid-column: 1 / -1;
+		justify-content: flex-end;
+		padding-top: 0;
+	}
+
+	.afza-developer { flex-direction: column; }
+	.afza-developer__logo { width: 96px; }
+}
