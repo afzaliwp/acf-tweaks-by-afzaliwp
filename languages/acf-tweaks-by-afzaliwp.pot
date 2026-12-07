@@ -128,6 +128,9 @@ msgstr ""
 msgid "Not sure whether you use a feature? Leave it on."
 msgstr ""
 
+msgid "Plugin not activated"
+msgstr ""
+
 msgid "Preview repeater stored on"
 msgstr ""
 
@@ -270,6 +273,9 @@ msgstr ""
 #. translators: 1: WordPress version, 2: PHP version.
 #, php-format
 msgid "WordPress %1$s+ and PHP %2$s+"
+msgstr ""
+
+msgid "needs Advanced Custom Fields (free or PRO) to be installed and active. Activate ACF first, then activate this plugin again."
 msgstr ""
 
 msgid "needs Advanced Custom Fields to be installed and active."

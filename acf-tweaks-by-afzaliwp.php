@@ -6,7 +6,6 @@
  * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.0
- * Requires Plugins:  advanced-custom-fields
  * Author:            Mohammad Afzali
  * Author URI:        https://afzaliwp.com
  * License:           GPL-2.0-or-later
@@ -17,10 +16,10 @@
  * Translations load just in time through the Domain Path header (WordPress 6.5+),
  * so no explicit load_plugin_textdomain() call is needed.
  *
- * The "Requires Plugins" header is the built-in WordPress dependency check:
- * activation is refused while Advanced Custom Fields is missing or inactive, and
- * the addon is deactivated together with ACF. Plugin::boot() keeps a runtime
- * guard as a second line of defense.
+ * Advanced Custom Fields (free or PRO) is required. The dependency is enforced
+ * by Activation::run() instead of the "Requires Plugins" header: WordPress matches
+ * that header by folder slug, which would reject ACF PRO and translated builds
+ * installed under another folder name. Plugin::boot() keeps a runtime guard.
  *
  * @package AfzaliWP\ACF_Tweaks
  */

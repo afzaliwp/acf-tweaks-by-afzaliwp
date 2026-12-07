@@ -12,8 +12,7 @@ never loaded.
   one meta row instead of one row per sub field. Same editor and template tags.
   Details: [docs/SERIALIZED-GROUP.md](docs/SERIALIZED-GROUP.md).
 - English (default) and Farsi (`fa_IR`) translations.
-- Requires WordPress 6.5+, PHP 8.0+; Advanced Custom Fields (free or PRO) is a
-  hard dependency declared through the `Requires Plugins` header.
+- Requires WordPress 6.5+, PHP 8.0+ and Advanced Custom Fields (free or PRO).
 
 ## Architecture
 
@@ -61,15 +60,13 @@ container or a top-level `wp-header-end` to this screen.
 
 ### Dependency on ACF
 
-The `Requires Plugins: advanced-custom-fields` header uses WordPress' built-in
-plugin dependency check: activation is refused while ACF is missing or inactive,
-and the addon is deactivated together with ACF. WordPress resolves dependencies by
-plugin **folder slug**, so the header matches `advanced-custom-fields/` (wp.org and
-PRO installed over it); official ACF PRO maps the slug to `advanced-custom-fields-pro/`
-itself. A translated or nulled ACF copy in a different folder (e.g.
-`advanced-custom-fields-pro-old/`) does not resolve — rename the folder or add
-`add_filter( 'wp_plugin_dependencies_slug', fn( $s ) => 'advanced-custom-fields' === $s ? 'your-folder-name' : $s );`
-to an mu-plugin. `Plugin::boot()` keeps a runtime guard for the remaining edge cases.
+ACF free or PRO is required; activation is refused with an explanation while it is
+inactive, and `Plugin::boot()` keeps a runtime guard. The WordPress
+`Requires Plugins` header is deliberately **not** used: WordPress matches it by
+plugin *folder slug* (`advanced-custom-fields`). Official ACF PRO maps that to
+`advanced-custom-fields-pro` itself, but translated or re-branded ACF builds in any
+other folder would be reported as "missing" and block activation. The activation
+hook accepts ACF wherever it is installed.
 
 ### Adding a feature
 

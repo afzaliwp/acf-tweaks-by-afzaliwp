@@ -104,9 +104,9 @@ namespace {
 	afza_test_assert( ! preg_match( '#class="[^"]*\bwrap\b[^"]*"[^>]*>\s*<h[12]#', $html ), 'no .wrap heading core could anchor notices to' );
 	afza_test_assert( 1 === preg_match( '#^<div class="afza">\s*<h1 class="afza-header">.*</h1>\s*<div class="afza-layout">#s', $html ), 'h1 opens the wrapper, layout follows' );
 
-	// Built-in WP dependency: activation is refused while ACF is missing or inactive.
+	// No "Requires Plugins" header: WordPress matches it by folder slug and would reject ACF builds installed under another name.
 	$headers = get_file_data( AFZALIWP_ACF_TWEAKS_FILE, array( 'requires_plugins' => 'Requires Plugins' ) );
-	afza_test_assert( 'advanced-custom-fields' === $headers['requires_plugins'], 'Requires Plugins header targets ACF' );
+	afza_test_assert( '' === $headers['requires_plugins'], 'dependency is enforced at activation, not by the folder-slug header' );
 
 	// Activation migrates the switches saved under the pre-1.2.0 "AfzaliWP ACF Addon" option name.
 	afza_test_assert( ! empty( afza_test_hooks()['register_activation_hook'][10] ), 'activation hook registered' );

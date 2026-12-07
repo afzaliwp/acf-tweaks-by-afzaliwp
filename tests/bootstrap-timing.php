@@ -16,6 +16,16 @@ namespace {
 	use AfzaliWP\ACF_Tweaks\Features\Manager;
 	use AfzaliWP\ACF_Tweaks\Plugin;
 
+	// No ACF: activation is refused, the "active" flag is rolled back and the request stops.
+	$GLOBALS['afza_test']['deactivated'] = array();
+	try {
+		\AfzaliWP\ACF_Tweaks\Activation::run();
+		afza_test_assert( false, 'activation without ACF must not succeed' );
+	} catch ( \RuntimeException $e ) {
+		afza_test_assert( str_starts_with( $e->getMessage(), 'wp_die:' ), 'activation without ACF stops with wp_die' );
+	}
+	afza_test_assert( array( 'acf-tweaks-by-afzaliwp/acf-tweaks-by-afzaliwp.php' ) === $GLOBALS['afza_test']['deactivated'], 'plugin deactivated again before stopping' );
+
 	// No ACF: the guard must stop the boot and schedule an admin notice instead.
 	Plugin::instance()->boot();
 	afza_test_assert( ! empty( afza_test_hooks()['admin_notices'][10] ), 'missing-ACF notice scheduled' );

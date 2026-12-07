@@ -131,6 +131,9 @@ msgstr "گواهی‌نامه"
 msgid "Not sure whether you use a feature? Leave it on."
 msgstr "مطمئن نیستید از ویژگی‌ای استفاده می‌کنید؟ روشنش بگذارید."
 
+msgid "Plugin not activated"
+msgstr "افزونه فعال نشد"
+
 msgid "Preview repeater stored on"
 msgstr "محل ذخیرهٔ تکرارگر پیش‌نمایش"
 
@@ -274,6 +277,9 @@ msgstr "سازندهٔ سفارشی‌سازی‌های ACF و محل پروژه
 #, php-format
 msgid "WordPress %1$s+ and PHP %2$s+"
 msgstr "وردپرس %1$s+ و PHP %2$s+"
+
+msgid "needs Advanced Custom Fields (free or PRO) to be installed and active. Activate ACF first, then activate this plugin again."
+msgstr "برای کار کردن به نصب و فعال بودن Advanced Custom Fields (رایگان یا حرفه‌ای) نیاز دارد. ابتدا ACF را فعال کنید و سپس این افزونه را دوباره فعال کنید."
 
 msgid "needs Advanced Custom Fields to be installed and active."
 msgstr "برای کار کردن به نصب و فعال بودن Advanced Custom Fields نیاز دارد."

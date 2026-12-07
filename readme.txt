@@ -11,7 +11,7 @@ Modular extensions for Advanced Custom Fields. Turn each feature on or off from 
 
 == Description ==
 
-ACF Tweaks by AfzaliWP is a home for small, focused extensions to Advanced Custom Fields. It requires Advanced Custom Fields (free or PRO) — WordPress will not let you activate it until ACF is active.
+ACF Tweaks by AfzaliWP is a home for small, focused extensions to Advanced Custom Fields. It requires Advanced Custom Fields (free or PRO) — activation is refused until ACF is active.
 
 Every feature lives in its own class and is switched on or off from a single screen: **ACF → ACF Tweaks**. Disabled features are never loaded, so the plugin costs nothing for what you do not use.
 

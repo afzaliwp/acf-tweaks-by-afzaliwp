@@ -24,6 +24,7 @@ namespace {
 		'did_wrong'  => array(),
 		'flush'      => array(),
 		'validated'  => array(),
+		'deactivated' => array(),
 	);
 
 	/** @return array<string, array<int, array<int, callable>>> */
@@ -78,6 +79,10 @@ namespace {
 	function is_admin() { return ! empty( $GLOBALS['afza_test']['is_admin'] ); }
 	function current_user_can( $capability, ...$args ) { return true; }
 	function is_multisite() { return false; }
+	function is_plugin_active( $plugin ) { return true; }
+	function deactivate_plugins( $plugins, $silent = false ) { $GLOBALS['afza_test']['deactivated'][] = $plugins; }
+	function wp_doing_ajax() { return ! empty( $GLOBALS['afza_test']['doing_ajax'] ); }
+	function wp_send_json_error( $data = null ) { throw new \RuntimeException( 'wp_send_json_error: ' . wp_json_encode( $data ) ); }
 
 	function get_option( $name, $default = false ) { return array_key_exists( $name, $GLOBALS['afza_test']['options'] ) ? $GLOBALS['afza_test']['options'][ $name ] : $default; }
 	function update_option( $name, $value, $autoload = null ) { $GLOBALS['afza_test']['options'][ $name ] = $value; return true; }
