@@ -9,7 +9,7 @@
  *
  *   google-chrome --headless --screenshot=/tmp/afza/en-ltr-features.png --window-size=1280,900 file:///tmp/afza/en-ltr-features.html
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
 namespace {
@@ -31,8 +31,8 @@ namespace {
 		define( 'ELEMENTOR_PRO_VERSION', '4.0.0' );
 	}
 
-	require dirname( __DIR__ ) . '/afzaliwp-acf-addon.php';
-	\AfzaliWP\ACF_Addon\Plugin::instance()->boot();
+	require dirname( __DIR__ ) . '/acf-tweaks-by-afzaliwp.php';
+	\AfzaliWP\ACF_Tweaks\Plugin::instance()->boot();
 
 	$load_mo = static function ( string $mo ): array {
 		$data = (string) file_get_contents( $mo );
@@ -55,7 +55,7 @@ namespace {
 		return $map;
 	};
 
-	$farsi = $load_mo( getcwd() . '/languages/afzaliwp-acf-addon-fa_IR.mo' );
+	$farsi = $load_mo( getcwd() . '/languages/acf-tweaks-by-afzaliwp-fa_IR.mo' );
 
 	$render = static function ( string $tab, array $l10n, string $dir, string $lang, bool $in_use = false, bool $dialog = false, bool $notice = false ) use ( $out, $wp_root ): string {
 		$_GET['tab']                        = $tab;
@@ -72,8 +72,8 @@ namespace {
 		}
 
 		ob_start();
-		\AfzaliWP\ACF_Addon\Admin\Page::instance()->render();
-		$page = str_replace( 'https://example.com/wp-content/plugins/afzaliwp-acf-addon/', 'file://' . getcwd() . '/', ob_get_clean() );
+		\AfzaliWP\ACF_Tweaks\Admin\Page::instance()->render();
+		$page = str_replace( 'https://example.com/wp-content/plugins/acf-tweaks-by-afzaliwp/', 'file://' . getcwd() . '/', ob_get_clean() );
 
 		// Simulate an admin notice printed by WordPress before the page markup. Core's
 		// notice mover finds no anchor on this page, so it stays above the header.
@@ -85,14 +85,14 @@ namespace {
 		file_put_contents(
 			"$out/$name",
 			'<!doctype html><html dir="' . $dir . '" lang="' . $lang . '"><head><meta charset="utf-8">'
-			. '<meta name="viewport" content="width=device-width, initial-scale=1"><title>AfzaliWP Addon</title>'
+			. '<meta name="viewport" content="width=device-width, initial-scale=1"><title>ACF Tweaks</title>'
 			. $links
 			. '<link rel="stylesheet" href="file://' . getcwd() . '/assets/css/admin.css">'
 			. '<style>body{background:#f0f0f1}#wpcontent{padding:20px;margin-inline-start:160px;background:#f0f0f1;min-height:100vh}'
 			. '#adminmenuback{position:fixed;inset-block:0;inset-inline-start:0;width:160px;background:#1d2327}</style>'
 			. '</head><body class="wp-admin wp-core-ui"><div id="adminmenuback"></div><div id="wpcontent">'
 			. $page
-			. '</div><script>window.AfzaliWPACFAddon={root:"/wp-json/afzaliwp-acf-addon/v1",nonce:"x",tabUrl:"?page=afzaliwp-acf-addon&tab=__tab__"};</script>'
+			. '</div><script>window.AfzaliWPACFTweaks={root:"/wp-json/acf-tweaks-by-afzaliwp/v1",nonce:"x",tabUrl:"?page=acf-tweaks-by-afzaliwp&tab=__tab__"};</script>'
 			. '<script src="file://' . getcwd() . '/assets/js/admin.js"></script>'
 			. ( $dialog ? '<script>(function(){var i=document.querySelector("[data-afza-switch]"),d=document.querySelector(".afza-dialog");d.querySelector(".afza-dialog__title").textContent=i.getAttribute("data-afza-dialog-title");d.querySelector(".afza-dialog__message").textContent=i.getAttribute("data-afza-dialog-message");d.showModal();})();</script>' : '' )
 			. '</body></html>'

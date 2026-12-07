@@ -1,19 +1,19 @@
-=== AfzaliWP ACF Addon ===
+=== ACF Tweaks by AfzaliWP ===
 Contributors: mohammadafzali
 Tags: acf, advanced custom fields, elementor, repeater, loop grid
 Requires at least: 6.5
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Modular extensions for Advanced Custom Fields. Turn each feature on or off from the AfzaliWP Addon screen under the ACF menu.
+Modular extensions for Advanced Custom Fields. Turn each feature on or off from the ACF Tweaks screen under the ACF menu.
 
 == Description ==
 
-AfzaliWP ACF Addon is a home for small, focused extensions to Advanced Custom Fields. It requires Advanced Custom Fields (free or PRO) — WordPress will not let you activate it until ACF is active.
+ACF Tweaks by AfzaliWP is a home for small, focused extensions to Advanced Custom Fields. It requires Advanced Custom Fields (free or PRO) — WordPress will not let you activate it until ACF is active.
 
-Every feature lives in its own class and is switched on or off from a single screen: **ACF → AfzaliWP Addon**. Disabled features are never loaded, so the plugin costs nothing for what you do not use.
+Every feature lives in its own class and is switched on or off from a single screen: **ACF → ACF Tweaks**. Disabled features are never loaded, so the plugin costs nothing for what you do not use.
 
 **Features**
 
@@ -27,7 +27,7 @@ Each feature checks its own requirements before it loads. If something is missin
 1. Install and activate Advanced Custom Fields (free or PRO).
 2. Upload the plugin folder to `/wp-content/plugins/`, or install it from the Plugins screen.
 3. Activate the plugin through the **Plugins** screen in WordPress.
-4. Go to **ACF → AfzaliWP Addon** and switch features on or off.
+4. Go to **ACF → ACF Tweaks** and switch features on or off.
 
 == Frequently Asked Questions ==
 
@@ -37,9 +37,13 @@ Only if you are sure you are not using it. Anything built with a turned-off feat
 
 = Where do I report a bug or suggest a feature? =
 
-Please open an issue on the project GitHub: https://github.com/afzaliwp/afzaliwp-acf-addon
+Please open an issue on the project GitHub: https://github.com/afzaliwp/acf-tweaks-by-afzaliwp
 
 == Changelog ==
+
+= 1.2.0 =
+
+* Renamed to **ACF Tweaks by AfzaliWP** (previously "AfzaliWP ACF Addon"). Settings are migrated automatically on activation.
 
 = 1.1.0 =
 

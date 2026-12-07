@@ -21,12 +21,12 @@ namespace {
 		'field_image'    => array( 'key' => 'field_image', 'name' => 'image', 'label' => 'Image', 'type' => 'image' ),
 	);
 
-	require dirname( __DIR__ ) . '/afzaliwp-acf-addon.php';
+	require dirname( __DIR__ ) . '/acf-tweaks-by-afzaliwp.php';
 
-	use AfzaliWP\ACF_Addon\Admin\Page;
-	use AfzaliWP\ACF_Addon\Features\Manager;
-	use AfzaliWP\ACF_Addon\Plugin;
-	use AfzaliWP\ACF_Addon\Rest\Features_Controller;
+	use AfzaliWP\ACF_Tweaks\Admin\Page;
+	use AfzaliWP\ACF_Tweaks\Features\Manager;
+	use AfzaliWP\ACF_Tweaks\Plugin;
+	use AfzaliWP\ACF_Tweaks\Rest\Features_Controller;
 
 	afza_test_assert( empty( afza_test_hooks()['rest_api_init'] ), 'nothing should be wired before plugins_loaded' );
 
@@ -43,7 +43,7 @@ namespace {
 	afza_test_assert( array( 'Elementor', 'Elementor Pro' ) === $manager->get( 'repeater-loop' )->missing_requirements(), 'requirements listed' );
 	afza_test_assert( ! $manager->is_active( 'repeater-loop' ), 'feature is not active without requirements' );
 	afza_test_assert( empty( afza_test_hooks()['elementor/init'] ), 'no elementor/init hook without requirements' );
-	afza_test_assert( ! class_exists( 'AfzaliWP\ACF_Addon\Features\Repeater_Loop\Loop_Skin', false ), 'Elementor classes not loaded' );
+	afza_test_assert( ! class_exists( 'AfzaliWP\ACF_Tweaks\Features\Repeater_Loop\Loop_Skin', false ), 'Elementor classes not loaded' );
 
 	// With Elementor Pro available the feature boots and stays lazy until elementor/init.
 	define( 'ELEMENTOR_VERSION', '4.0.0' );
@@ -52,7 +52,7 @@ namespace {
 	afza_test_assert( array() === $fresh->get( 'repeater-loop' )->missing_requirements(), 'requirements met' );
 	$fresh->boot();
 	afza_test_assert( ! empty( afza_test_hooks()['elementor/init'][20] ), 'elementor/init initializer registered' );
-	afza_test_assert( ! class_exists( 'AfzaliWP\ACF_Addon\Features\Repeater_Loop\Loop_Skin', false ), 'Elementor classes still deferred' );
+	afza_test_assert( ! class_exists( 'AfzaliWP\ACF_Tweaks\Features\Repeater_Loop\Loop_Skin', false ), 'Elementor classes still deferred' );
 
 	// Usage detection is cached and only scans meta once.
 	$GLOBALS['afza_test']['found_post'] = '42';
@@ -63,7 +63,7 @@ namespace {
 
 	// REST routes.
 	afza_test_run_hook( 'rest_api_init' );
-	$route = $GLOBALS['afza_test']['routes']['afzaliwp-acf-addon/v1/features/(?P<id>[a-z0-9_-]+)'] ?? null;
+	$route = $GLOBALS['afza_test']['routes']['acf-tweaks-by-afzaliwp/v1/features/(?P<id>[a-z0-9_-]+)'] ?? null;
 	afza_test_assert( null !== $route && 2 === count( $route ), 'read + write routes registered' );
 
 	$controller = Features_Controller::instance();
@@ -76,12 +76,12 @@ namespace {
 
 	$request['enabled'] = true;
 	$result             = $controller->update_item( $request );
-	afza_test_assert( 'afzaliwp_acf_addon_requirements' === $result->get_error_code(), 'cannot enable while requirements are missing' );
+	afza_test_assert( 'afzaliwp_acf_tweaks_requirements' === $result->get_error_code(), 'cannot enable while requirements are missing' );
 	afza_test_assert( 409 === $result->get_error_data()['status'], '409 for blocked enable' );
 
 	$request['id']      = 'nope';
 	$result             = $controller->update_item( $request );
-	afza_test_assert( 'afzaliwp_acf_addon_unknown_feature' === $result->get_error_code(), 'unknown feature rejected' );
+	afza_test_assert( 'afzaliwp_acf_tweaks_unknown_feature' === $result->get_error_code(), 'unknown feature rejected' );
 
 	// Page render smoke test (admin context).
 	$GLOBALS['afza_test']['is_admin'] = true;
@@ -89,7 +89,7 @@ namespace {
 	Page::instance()->render();
 	$html = ob_get_clean();
 
-	foreach ( array( '<div class="afza">', 'data-afza-tab="features"', 'data-afza-tab="about"', 'AfzaliWP Addon', 'ACF Repeater Loop', 'Serialized Group Field', 'data-afza-switch', 'class="afza-dialog"', 'afzaliwp/afzaliwp-acf-addon', 'Version ' . AFZALIWP_ACF_ADDON_VERSION ) as $needle ) {
+	foreach ( array( '<div class="afza">', 'data-afza-tab="features"', 'data-afza-tab="about"', 'ACF Tweaks', 'ACF Repeater Loop', 'Serialized Group Field', 'data-afza-switch', 'class="afza-dialog"', 'afzaliwp/acf-tweaks-by-afzaliwp', 'Version ' . AFZALIWP_ACF_TWEAKS_VERSION ) as $needle ) {
 		afza_test_assert( str_contains( $html, $needle ), 'page contains ' . $needle );
 	}
 	afza_test_assert( str_contains( $html, ' disabled=\'disabled\'' ), 'blocked switch is disabled' );
@@ -105,11 +105,22 @@ namespace {
 	afza_test_assert( 1 === preg_match( '#^<div class="afza">\s*<h1 class="afza-header">.*</h1>\s*<div class="afza-layout">#s', $html ), 'h1 opens the wrapper, layout follows' );
 
 	// Built-in WP dependency: activation is refused while ACF is missing or inactive.
-	$headers = get_file_data( AFZALIWP_ACF_ADDON_FILE, array( 'requires_plugins' => 'Requires Plugins' ) );
+	$headers = get_file_data( AFZALIWP_ACF_TWEAKS_FILE, array( 'requires_plugins' => 'Requires Plugins' ) );
 	afza_test_assert( 'advanced-custom-fields' === $headers['requires_plugins'], 'Requires Plugins header targets ACF' );
 
+	// Activation migrates the switches saved under the pre-1.2.0 "AfzaliWP ACF Addon" option name.
+	afza_test_assert( ! empty( afza_test_hooks()['register_activation_hook'][10] ), 'activation hook registered' );
+	$GLOBALS['afza_test']['options'][ \AfzaliWP\ACF_Tweaks\Plugin::LEGACY_OPTION ] = array( 'repeater-loop' => false );
+	unset( $GLOBALS['afza_test']['options'][ Plugin::OPTION ] );
+	\AfzaliWP\ACF_Tweaks\Activation::run();
+	afza_test_assert( array( 'repeater-loop' => false ) === ( $GLOBALS['afza_test']['options'][ Plugin::OPTION ] ?? null ) && ! isset( $GLOBALS['afza_test']['options'][ Plugin::LEGACY_OPTION ] ), 'legacy switches migrated once' );
+	$GLOBALS['afza_test']['options'][ Plugin::OPTION ] = array( 'repeater-loop' => true, 'serialized-group' => true );
+	$GLOBALS['afza_test']['options'][ Plugin::LEGACY_OPTION ] = array( 'repeater-loop' => false );
+	\AfzaliWP\ACF_Tweaks\Activation::run();
+	afza_test_assert( array( 'repeater-loop' => true, 'serialized-group' => true ) === $GLOBALS['afza_test']['options'][ Plugin::OPTION ], 'existing switches are never overwritten by the legacy option' );
+
 	// WordPress only just-in-time loads {domain}-{locale}.mo from Domain Path.
-	afza_test_assert( is_file( dirname( __DIR__ ) . '/languages/afzaliwp-acf-addon-fa_IR.mo' ), 'translation file is named {domain}-{locale}.mo' );
+	afza_test_assert( is_file( dirname( __DIR__ ) . '/languages/acf-tweaks-by-afzaliwp-fa_IR.mo' ), 'translation file is named {domain}-{locale}.mo' );
 
 	echo "OK features, REST and page render\n";
 }

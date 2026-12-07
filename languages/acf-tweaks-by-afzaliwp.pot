@@ -1,9 +1,9 @@
 # Copyright (C) 2026 Mohammad Afzali
-# This file is distributed under the same license as the AfzaliWP ACF Addon package.
+# This file is distributed under the same license as the ACF Tweaks by AfzaliWP package.
 msgid ""
 msgstr ""
-"Project-Id-Version: AfzaliWP ACF Addon 1.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/afzaliwp/afzaliwp-acf-addon/issues\n"
+"Project-Id-Version: ACF Tweaks by AfzaliWP 1.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/afzaliwp/acf-tweaks-by-afzaliwp/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
@@ -12,10 +12,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: php bin/i18n.php\n"
-"X-Domain: afzaliwp-acf-addon\n"
+"X-Domain: acf-tweaks-by-afzaliwp\n"
 
 #. Plugin Name of the plugin
-msgid "AfzaliWP ACF Addon"
+msgid "ACF Tweaks by AfzaliWP"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -24,7 +24,7 @@ msgid "https://afzaliwp.com"
 msgstr ""
 
 #. Description of the plugin
-msgid "Modular extensions for Advanced Custom Fields. Turn each feature on or off from the AfzaliWP Addon screen under the ACF menu."
+msgid "Tweaks and extensions for Advanced Custom Fields. Turn each feature on or off from the ACF Tweaks screen under the ACF menu."
 msgstr ""
 
 #. Author of the plugin
@@ -62,16 +62,13 @@ msgstr ""
 msgid "ACF Repeater — URL"
 msgstr ""
 
+msgid "ACF Tweaks"
+msgstr ""
+
 msgid "About"
 msgstr ""
 
-msgid "Addon sections"
-msgstr ""
-
 msgid "Advanced Custom Fields"
-msgstr ""
-
-msgid "AfzaliWP Addon"
 msgstr ""
 
 msgid "AfzaliWP — ACF Repeater"
@@ -105,9 +102,6 @@ msgid "Donate"
 msgstr ""
 
 msgid "Elementor preview object"
-msgstr ""
-
-msgid "Extensions for Advanced Custom Fields"
 msgstr ""
 
 msgid "Features"
@@ -232,6 +226,12 @@ msgstr ""
 msgid "Turning off a feature that you have already used on this site stops everything you built with it. If you are not sure, do not turn it off."
 msgstr ""
 
+msgid "Tweaks and extensions for Advanced Custom Fields"
+msgstr ""
+
+msgid "Tweaks sections"
+msgstr ""
+
 msgid "Unknown feature."
 msgstr ""
 
@@ -264,7 +264,7 @@ msgstr ""
 msgid "Which repeater field to read from the location selected above."
 msgstr ""
 
-msgid "Who builds AfzaliWP Addon and where the project lives."
+msgid "Who builds ACF Tweaks and where the project lives."
 msgstr ""
 
 #. translators: 1: WordPress version, 2: PHP version.

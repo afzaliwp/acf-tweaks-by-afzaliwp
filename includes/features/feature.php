@@ -2,10 +2,10 @@
 /**
  * Feature contract. Every addon feature implements it.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Features;
+namespace AfzaliWP\ACF_Tweaks\Features;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -108,7 +108,7 @@ namespace ElementorPro\Modules\LoopBuilder\Documents {
 }
 
 namespace {
-	require dirname( __DIR__ ) . '/afzaliwp-acf-addon.php';
+	require dirname( __DIR__ ) . '/acf-tweaks-by-afzaliwp.php';
 
 	\Elementor\Plugin::$instance = (object) array(
 		'dynamic_tags' => new Test_Dynamic_Tags_Manager(),
@@ -127,7 +127,7 @@ namespace {
 		'repeater dynamic tags registered'
 	);
 
-	$image_tag = new \AfzaliWP\ACF_Addon\Features\Repeater_Loop\Repeater_Image_Tag();
+	$image_tag = new \AfzaliWP\ACF_Tweaks\Features\Repeater_Loop\Repeater_Image_Tag();
 	afza_test_assert( 'key' === $image_tag->get_panel_template_setting_key(), 'dynamic tag panel key compatible with Elementor' );
 
 	$control_document = new Test_Control_Document();
@@ -139,7 +139,7 @@ namespace {
 	afza_test_assert( str_contains( $bridge, "['loop-grid','loop-carousel']" ), 'native Loop Carousel handler bridge added' );
 	afza_test_assert( str_contains( $bridge, '$scope' ) && ! str_contains( $bridge, '\$' ), 'bridge script has no leaked escapes' );
 
-	afza_test_assert( 22 === \AfzaliWP\ACF_Addon\Features\Repeater_Loop\Row_Context::value( 'field_image' ), 'selected repeater preview row loaded' );
+	afza_test_assert( 22 === \AfzaliWP\ACF_Tweaks\Features\Repeater_Loop\Row_Context::value( 'field_image' ), 'selected repeater preview row loaded' );
 
 	echo "OK dynamic tags, preview controls and carousel bridge\n";
 }

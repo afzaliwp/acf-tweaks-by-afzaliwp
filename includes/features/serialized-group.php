@@ -2,12 +2,12 @@
 /**
  * Feature: Serialized Group field type for ACF.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Features;
+namespace AfzaliWP\ACF_Tweaks\Features;
 
-use AfzaliWP\ACF_Addon\Features\Serialized_Group\Field;
+use AfzaliWP\ACF_Tweaks\Features\Serialized_Group\Field;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,11 +18,11 @@ final class Serialized_Group extends Abstract_Feature {
 	}
 
 	public function title(): string {
-		return __( 'Serialized Group Field', 'afzaliwp-acf-addon' );
+		return __( 'Serialized Group Field', 'acf-tweaks-by-afzaliwp' );
 	}
 
 	public function description(): string {
-		return __( 'An ACF Group field that stores every sub field value in one meta row instead of one row per sub field. Same editor and template tags, far fewer database writes.', 'afzaliwp-acf-addon' );
+		return __( 'An ACF Group field that stores every sub field value in one meta row instead of one row per sub field. Same editor and template tags, far fewer database writes.', 'acf-tweaks-by-afzaliwp' );
 	}
 
 	public function icon(): string {
@@ -33,7 +33,7 @@ final class Serialized_Group extends Abstract_Feature {
 	 * True when any field group contains a Serialized Group (top level or nested).
 	 */
 	public function in_use(): bool {
-		$transient = 'afzaliwp_acf_addon_in_use_' . $this->id();
+		$transient = 'afzaliwp_acf_tweaks_in_use_' . $this->id();
 		$cached    = get_transient( $transient );
 
 		if ( false !== $cached ) {
@@ -65,7 +65,7 @@ final class Serialized_Group extends Abstract_Feature {
 	}
 
 	public function flush_usage_cache(): void {
-		delete_transient( 'afzaliwp_acf_addon_in_use_' . $this->id() );
+		delete_transient( 'afzaliwp_acf_tweaks_in_use_' . $this->id() );
 	}
 
 	private function contains_serialized_group( array $fields ): bool {

@@ -1,7 +1,9 @@
-# AfzaliWP ACF Addon
+# ACF Tweaks by AfzaliWP
+
+> Formerly **AfzaliWP ACF Addon** (until 1.2.0). The rename keeps every feature; switches saved by the old version are migrated on activation.
 
 Modular extensions for Advanced Custom Fields, switched on or off from one
-screen under the ACF menu (**ACF → AfzaliWP Addon**). Disabled features are
+screen under the ACF menu (**ACF → ACF Tweaks**). Disabled features are
 never loaded.
 
 - **ACF Repeater Loop** — use ACF Repeater rows as the source of Elementor Pro
@@ -16,7 +18,7 @@ never loaded.
 ## Architecture
 
 ```
-afzaliwp-acf-addon.php            Constants, autoloader, Plugin::instance()
+acf-tweaks-by-afzaliwp.php            Constants, autoloader, Plugin::instance()
 includes/
   plugin.php                      Boot sequence + ACF guard (plugins_loaded, 20)
   traits/singleton.php            Singleton trait (protected constructor)
@@ -35,12 +37,12 @@ includes/
     page.php                      Tabs (?tab=…), feature rows, script data
     developer.php                 Filterable developer profile for the About tab
     views/                        page.php · tab-features.php · tab-about.php
-  rest/features-controller.php    GET/PUT /afzaliwp-acf-addon/v1/features/{id}
+  rest/features-controller.php    GET/PUT /acf-tweaks-by-afzaliwp/v1/features/{id}
 assets/
   images/logo-colored-small.png   Brand mark (purple #611dd0 → blue #1f47e4)
   css/admin.css                   Logical properties only, RTL needs no extra file
   js/admin.js                     Tabs + switches, no dependencies
-languages/                        afzaliwp-acf-addon.pot + afzaliwp-acf-addon-fa_IR.po/.mo/.l10n.php
+languages/                        acf-tweaks-by-afzaliwp.pot + acf-tweaks-by-afzaliwp-fa_IR.po/.mo/.l10n.php
 bin/i18n.php                      POT / merge / compile without wp-cli
 tests/                            Standalone PHP tests, static page preview,
                                   integration test + benchmark (wp eval-file)
@@ -48,7 +50,7 @@ docs/COMMUNITY-PLAN.md            Positioning and roadmap
 docs/SERIALIZED-GROUP.md          Serialized Group: technical plan, API matrix
 ```
 
-Autoloader rule: `AfzaliWP\ACF_Addon\Foo\Bar_Baz` → `includes/foo/bar-baz.php`
+Autoloader rule: `AfzaliWP\ACF_Tweaks\Foo\Bar_Baz` → `includes/foo/bar-baz.php`
 (lowercase, `_` → `-`, `\` → `/`), one class per file.
 
 Page wrapper: `<div class="afza">` — deliberately **not** a `.wrap` and without
@@ -76,18 +78,18 @@ to an mu-plugin. `Plugin::boot()` keeps a runtime guard for the remaining edge c
    `in_use()`, and `register()` where the hooks are wired. Keep heavy
    dependencies out of the class body so the definition stays cheap.
 2. Add the class to `Manager::DEFAULT_FEATURES` (or filter
-   `afzaliwp_acf_addon_features`).
-3. Run `php bin/i18n.php` and translate the new strings in `languages/afzaliwp-acf-addon-fa_IR.po`.
+   `afzaliwp_acf_tweaks_features`).
+3. Run `php bin/i18n.php` and translate the new strings in `languages/acf-tweaks-by-afzaliwp-fa_IR.po`.
 4. Add a test in `tests/`.
 
 ### Hooks
 
 | Filter | Purpose |
 |---|---|
-| `afzaliwp_acf_addon_features` | Feature class list (add/remove/reorder) |
-| `afzaliwp_acf_addon_capability` | Capability for the screen and the REST route (default `manage_options`) |
-| `afzaliwp_acf_addon_tabs` | Extra tabs: `id => [label, render]` |
-| `afzaliwp_acf_addon_developer_profile` | About-tab profile: website, github, project, donate, email, contact, links |
+| `afzaliwp_acf_tweaks_features` | Feature class list (add/remove/reorder) |
+| `afzaliwp_acf_tweaks_capability` | Capability for the screen and the REST route (default `manage_options`) |
+| `afzaliwp_acf_tweaks_tabs` | Extra tabs: `id => [label, render]` |
+| `afzaliwp_acf_tweaks_developer_profile` | About-tab profile: website, github, project, donate, email, contact, links |
 
 ### Translations
 

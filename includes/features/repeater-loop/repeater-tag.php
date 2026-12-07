@@ -2,10 +2,10 @@
 /**
  * Base for the repeater dynamic tags.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Features\Repeater_Loop;
+namespace AfzaliWP\ACF_Tweaks\Features\Repeater_Loop;
 
 use Elementor\Controls_Manager;
 use Elementor\Core\DynamicTags\Data_Tag;
@@ -31,7 +31,7 @@ abstract class Repeater_Tag extends Data_Tag {
 		$this->add_control(
 			'key',
 			array(
-				'label'  => __( 'Repeater field', 'afzaliwp-acf-addon' ),
+				'label'  => __( 'Repeater field', 'acf-tweaks-by-afzaliwp' ),
 				'type'   => Controls_Manager::SELECT,
 				'groups' => Field_Registry::subfield_groups( $this->supported_field_types() ),
 			)

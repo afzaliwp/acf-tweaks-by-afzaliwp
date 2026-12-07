@@ -5,7 +5,7 @@
  * Every panel is rendered so the admin script can switch tabs instantly; the
  * inactive ones carry the hidden attribute and the links still work without JS.
  *
- * @package AfzaliWP\ACF_Addon\Admin\Views
+ * @package AfzaliWP\ACF_Tweaks\Admin\Views
  *
  * @var array      $tabs    Tab links: id => [label, url].
  * @var string     $current Active tab id.
@@ -28,16 +28,16 @@ defined( 'ABSPATH' ) || exit;
 	<h1 class="afza-header">
 		<img class="afza-header__logo" src="<?php echo esc_url( $logo ); ?>" alt="" width="72" height="42" />
 		<span class="afza-header__text">
-			<span class="afza-header__title"><?php esc_html_e( 'AfzaliWP Addon', 'afzaliwp-acf-addon' ); ?></span>
+			<span class="afza-header__title"><?php esc_html_e( 'ACF Tweaks by AfzaliWP', 'acf-tweaks-by-afzaliwp' ); ?></span>
 			<span class="afza-header__sub">
-				<?php esc_html_e( 'Extensions for Advanced Custom Fields', 'afzaliwp-acf-addon' ); ?>
+				<?php esc_html_e( 'Tweaks and extensions for Advanced Custom Fields', 'acf-tweaks-by-afzaliwp' ); ?>
 				<span class="afza-header__sep" aria-hidden="true">&middot;</span>
 				<?php
 				echo esc_html(
 					sprintf(
 						/* translators: %s: version number. */
-						__( 'Version %s', 'afzaliwp-acf-addon' ),
-						AFZALIWP_ACF_ADDON_VERSION
+						__( 'Version %s', 'acf-tweaks-by-afzaliwp' ),
+						AFZALIWP_ACF_TWEAKS_VERSION
 					)
 				);
 				?>
@@ -46,7 +46,7 @@ defined( 'ABSPATH' ) || exit;
 	</h1>
 
 	<div class="afza-layout">
-		<nav class="afza-tabs" role="tablist" aria-orientation="vertical" aria-label="<?php esc_attr_e( 'Addon sections', 'afzaliwp-acf-addon' ); ?>">
+		<nav class="afza-tabs" role="tablist" aria-orientation="vertical" aria-label="<?php esc_attr_e( 'Tweaks sections', 'acf-tweaks-by-afzaliwp' ); ?>">
 			<?php foreach ( $tabs as $id => $tab ) : ?>
 				<?php $is_active = ( $current === $id ); ?>
 				<a

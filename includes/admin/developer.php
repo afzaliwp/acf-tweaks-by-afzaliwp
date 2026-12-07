@@ -2,16 +2,16 @@
 /**
  * Developer / brand profile shown on the About tab.
  *
- * Every value is filterable with `afzaliwp_acf_addon_developer_profile`, so
+ * Every value is filterable with `afzaliwp_acf_tweaks_developer_profile`, so
  * a donation link, email or contact form can be added later without touching
  * the view. Empty values are simply not rendered.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Admin;
+namespace AfzaliWP\ACF_Tweaks\Admin;
 
-use AfzaliWP\ACF_Addon\Traits\Singleton;
+use AfzaliWP\ACF_Tweaks\Traits\Singleton;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,11 +26,11 @@ final class Developer {
 	 */
 	public function profile(): array {
 		$profile = array(
-			'name'     => __( 'Mohammad Afzali', 'afzaliwp-acf-addon' ),
-			'tagline'  => __( 'Independent WordPress developer behind AfzaliWP.', 'afzaliwp-acf-addon' ),
+			'name'     => __( 'Mohammad Afzali', 'acf-tweaks-by-afzaliwp' ),
+			'tagline'  => __( 'Independent WordPress developer behind AfzaliWP.', 'acf-tweaks-by-afzaliwp' ),
 			'website'  => 'https://afzaliwp.com',
 			'github'   => 'https://github.com/afzaliwp',
-			'project'  => 'https://github.com/afzaliwp/afzaliwp-acf-addon',
+			'project'  => 'https://github.com/afzaliwp/acf-tweaks-by-afzaliwp',
 			'donate'   => '',
 			'email'    => '',
 			'contact'  => '',
@@ -40,6 +40,6 @@ final class Developer {
 		/**
 		 * @param array $profile
 		 */
-		return (array) apply_filters( 'afzaliwp_acf_addon_developer_profile', $profile );
+		return (array) apply_filters( 'afzaliwp_acf_tweaks_developer_profile', $profile );
 	}
 }

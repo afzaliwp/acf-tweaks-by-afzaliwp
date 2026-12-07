@@ -1,5 +1,5 @@
 /**
- * AfzaliWP ACF Addon — settings page behaviour.
+ * ACF Tweaks by AfzaliWP — settings page behaviour.
  *
  * 1. Tabs: the links already work without JS (?tab=...). Here they become
  *    instant client-side switches with the URL kept in sync.
@@ -9,7 +9,7 @@
 ( function () {
 	'use strict';
 
-	var config = window.AfzaliWPACFAddon;
+	var config = window.AfzaliWPACFTweaks;
 	var root = document.querySelector( '.afza' );
 	if ( ! config || ! root || 'function' !== typeof window.fetch ) {
 		return;

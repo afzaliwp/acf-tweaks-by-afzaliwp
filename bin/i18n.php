@@ -10,7 +10,7 @@
  * Needs the gettext tools on the PATH: xgettext, msgmerge, msgfmt.
  * wp-cli is optional and adds the faster {domain}-{locale}.l10n.php files.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
 declare( strict_types=1 );
@@ -20,7 +20,7 @@ if ( PHP_SAPI !== 'cli' ) {
 }
 
 $root    = dirname( __DIR__ );
-$domain  = 'afzaliwp-acf-addon';
+$domain  = 'acf-tweaks-by-afzaliwp';
 $langDir = $root . '/languages';
 $pot     = "$langDir/$domain.pot";
 $mode    = $argv[1] ?? 'all';
@@ -81,11 +81,11 @@ if ( in_array( $mode, array( 'all', 'pot' ), true ) ) {
 
 	$version = $headers['Version'] ?? '0.0.0';
 	$pot_out = "# Copyright (C) " . date( 'Y' ) . " Mohammad Afzali\n"
-		. "# This file is distributed under the same license as the AfzaliWP ACF Addon package.\n"
+		. "# This file is distributed under the same license as the ACF Tweaks by AfzaliWP package.\n"
 		. "msgid \"\"\n"
 		. "msgstr \"\"\n"
-		. "\"Project-Id-Version: AfzaliWP ACF Addon {$version}\\n\"\n"
-		. "\"Report-Msgid-Bugs-To: https://github.com/afzaliwp/afzaliwp-acf-addon/issues\\n\"\n"
+		. "\"Project-Id-Version: ACF Tweaks by AfzaliWP {$version}\\n\"\n"
+		. "\"Report-Msgid-Bugs-To: https://github.com/afzaliwp/acf-tweaks-by-afzaliwp/issues\\n\"\n"
 		. "\"Last-Translator: FULL NAME <EMAIL@ADDRESS>\\n\"\n"
 		. "\"Language-Team: LANGUAGE <LL@li.org>\\n\"\n"
 		. "\"Language: \\n\"\n"

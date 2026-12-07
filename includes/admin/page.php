@@ -5,15 +5,15 @@
  * Tabs are server-rendered from ?tab= so the page works without JavaScript.
  * The admin script then upgrades the links to instant client-side switches.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Admin;
+namespace AfzaliWP\ACF_Tweaks\Admin;
 
-use AfzaliWP\ACF_Addon\Features\Manager;
-use AfzaliWP\ACF_Addon\Plugin;
-use AfzaliWP\ACF_Addon\Rest\Features_Controller;
-use AfzaliWP\ACF_Addon\Traits\Singleton;
+use AfzaliWP\ACF_Tweaks\Features\Manager;
+use AfzaliWP\ACF_Tweaks\Plugin;
+use AfzaliWP\ACF_Tweaks\Rest\Features_Controller;
+use AfzaliWP\ACF_Tweaks\Traits\Singleton;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,13 +21,13 @@ final class Page {
 
 	use Singleton;
 
-	private const VIEW_DIR = AFZALIWP_ACF_ADDON_DIR . 'includes/admin/views/';
+	private const VIEW_DIR = AFZALIWP_ACF_TWEAKS_DIR . 'includes/admin/views/';
 
 	protected function __construct() {}
 
 	public function render(): void {
 		if ( ! current_user_can( Plugin::capability() ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'afzaliwp-acf-addon' ) );
+			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'acf-tweaks-by-afzaliwp' ) );
 		}
 
 		$tabs    = $this->tabs();
@@ -39,7 +39,7 @@ final class Page {
 				'tabs'    => $this->tab_links( $tabs ),
 				'current' => $current,
 				'panels'  => wp_list_pluck( $tabs, 'render' ),
-				'logo'    => AFZALIWP_ACF_ADDON_URL . 'assets/images/logo-colored-small.png',
+				'logo'    => AFZALIWP_ACF_TWEAKS_URL . 'assets/images/logo-colored-small.png',
 			)
 		);
 	}
@@ -63,11 +63,11 @@ final class Page {
 	private function tabs(): array {
 		$tabs = array(
 			'features' => array(
-				'label'  => __( 'Features', 'afzaliwp-acf-addon' ),
+				'label'  => __( 'Features', 'acf-tweaks-by-afzaliwp' ),
 				'render' => array( $this, 'render_features' ),
 			),
 			'about'    => array(
-				'label'  => __( 'About', 'afzaliwp-acf-addon' ),
+				'label'  => __( 'About', 'acf-tweaks-by-afzaliwp' ),
 				'render' => array( $this, 'render_about' ),
 			),
 		);
@@ -75,7 +75,7 @@ final class Page {
 		/**
 		 * @param array $tabs
 		 */
-		return (array) apply_filters( 'afzaliwp_acf_addon_tabs', $tabs );
+		return (array) apply_filters( 'afzaliwp_acf_tweaks_tabs', $tabs );
 	}
 
 	/**
@@ -126,15 +126,15 @@ final class Page {
 				'endpoint'       => rest_url( Features_Controller::ROUTE_ROOT . '/features/' . $id ),
 				'dialog_title'   => sprintf(
 					/* translators: %s: feature name. */
-					__( 'Turn off “%s”?', 'afzaliwp-acf-addon' ),
+					__( 'Turn off “%s”?', 'acf-tweaks-by-afzaliwp' ),
 					$feature->title()
 				),
 				'dialog_message' => $in_use
-					? __( 'This feature is in use on your site. Turning it off stops everything you built with it until you turn it back on.', 'afzaliwp-acf-addon' )
-					: __( 'We could not find this feature in use on your site, but that check can miss things. If you are not sure whether you use it, turning it off is not safe.', 'afzaliwp-acf-addon' ),
-				'text_saving'    => __( 'Saving…', 'afzaliwp-acf-addon' ),
-				'text_saved'     => __( 'Saved', 'afzaliwp-acf-addon' ),
-				'text_failed'    => __( 'Could not save. Please try again.', 'afzaliwp-acf-addon' ),
+					? __( 'This feature is in use on your site. Turning it off stops everything you built with it until you turn it back on.', 'acf-tweaks-by-afzaliwp' )
+					: __( 'We could not find this feature in use on your site, but that check can miss things. If you are not sure whether you use it, turning it off is not safe.', 'acf-tweaks-by-afzaliwp' ),
+				'text_saving'    => __( 'Saving…', 'acf-tweaks-by-afzaliwp' ),
+				'text_saved'     => __( 'Saved', 'acf-tweaks-by-afzaliwp' ),
+				'text_failed'    => __( 'Could not save. Please try again.', 'acf-tweaks-by-afzaliwp' ),
 			);
 		}
 

@@ -2,10 +2,10 @@
 /**
  * Dynamic tag: text-like values from the current repeater row.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Features\Repeater_Loop;
+namespace AfzaliWP\ACF_Tweaks\Features\Repeater_Loop;
 
 use Elementor\Modules\DynamicTags\Module;
 
@@ -18,7 +18,7 @@ final class Repeater_Text_Tag extends Repeater_Tag {
 	}
 
 	public function get_title(): string {
-		return __( 'ACF Repeater — Text', 'afzaliwp-acf-addon' );
+		return __( 'ACF Repeater — Text', 'acf-tweaks-by-afzaliwp' );
 	}
 
 	public function get_categories(): array {

@@ -2,18 +2,18 @@
 /**
  * REST endpoint for the feature switches.
  *
- * GET  /afzaliwp-acf-addon/v1/features/{id}
- * PUT  /afzaliwp-acf-addon/v1/features/{id}  { "enabled": true|false }
+ * GET  /acf-tweaks-by-afzaliwp/v1/features/{id}
+ * PUT  /acf-tweaks-by-afzaliwp/v1/features/{id}  { "enabled": true|false }
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Rest;
+namespace AfzaliWP\ACF_Tweaks\Rest;
 
-use AfzaliWP\ACF_Addon\Features\Feature;
-use AfzaliWP\ACF_Addon\Features\Manager;
-use AfzaliWP\ACF_Addon\Plugin;
-use AfzaliWP\ACF_Addon\Traits\Singleton;
+use AfzaliWP\ACF_Tweaks\Features\Feature;
+use AfzaliWP\ACF_Tweaks\Features\Manager;
+use AfzaliWP\ACF_Tweaks\Plugin;
+use AfzaliWP\ACF_Tweaks\Traits\Singleton;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Server;
@@ -24,7 +24,7 @@ final class Features_Controller {
 
 	use Singleton;
 
-	public const ROUTE_ROOT = 'afzaliwp-acf-addon/v1';
+	public const ROUTE_ROOT = 'acf-tweaks-by-afzaliwp/v1';
 
 	protected function __construct() {
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
@@ -86,16 +86,16 @@ final class Features_Controller {
 
 		if ( $enabled && $feature->missing_requirements() ) {
 			return new WP_Error(
-				'afzaliwp_acf_addon_requirements',
-				__( 'This feature cannot be turned on until its requirements are met.', 'afzaliwp-acf-addon' ),
+				'afzaliwp_acf_tweaks_requirements',
+				__( 'This feature cannot be turned on until its requirements are met.', 'acf-tweaks-by-afzaliwp' ),
 				array( 'status' => 409 )
 			);
 		}
 
 		if ( ! $manager->set_enabled( $feature->id(), $enabled ) ) {
 			return new WP_Error(
-				'afzaliwp_acf_addon_save_failed',
-				__( 'The setting could not be saved.', 'afzaliwp-acf-addon' ),
+				'afzaliwp_acf_tweaks_save_failed',
+				__( 'The setting could not be saved.', 'acf-tweaks-by-afzaliwp' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -105,8 +105,8 @@ final class Features_Controller {
 
 	private function unknown_feature(): WP_Error {
 		return new WP_Error(
-			'afzaliwp_acf_addon_unknown_feature',
-			__( 'Unknown feature.', 'afzaliwp-acf-addon' ),
+			'afzaliwp_acf_tweaks_unknown_feature',
+			__( 'Unknown feature.', 'acf-tweaks-by-afzaliwp' ),
 			array( 'status' => 404 )
 		);
 	}

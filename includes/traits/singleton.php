@@ -5,10 +5,10 @@
  * Each class using the trait gets its own instance. Constructors stay protected
  * so the only entry point is Class::instance().
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Traits;
+namespace AfzaliWP\ACF_Tweaks\Traits;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -8,9 +8,9 @@
 namespace {
 	require __DIR__ . '/stubs.php';
 	require __DIR__ . '/stubs-acf.php';
-	require dirname( __DIR__ ) . '/afzaliwp-acf-addon.php';
+	require dirname( __DIR__ ) . '/acf-tweaks-by-afzaliwp.php';
 
-	use AfzaliWP\ACF_Addon\Features\Serialized_Group\Field;
+	use AfzaliWP\ACF_Tweaks\Features\Serialized_Group\Field;
 
 	$GLOBALS['afza_test']['fields'] = array(
 		'field_hero'   => array(

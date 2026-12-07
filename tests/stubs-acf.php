@@ -7,7 +7,7 @@
  * the methods the Serialized Group relies on (prepare_field_for_db, format_value,
  * validate_value, render_field_settings). Values live in a fake meta table.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
 namespace {

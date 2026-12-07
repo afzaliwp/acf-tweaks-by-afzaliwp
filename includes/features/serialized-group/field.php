@@ -16,10 +16,10 @@
  * and `acf/load_value` filter chains ACF uses for individual fields, so each
  * sub field type still applies its own storage logic, minus the meta write.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Features\Serialized_Group;
+namespace AfzaliWP\ACF_Tweaks\Features\Serialized_Group;
 
 use acf_field__group;
 
@@ -67,11 +67,11 @@ final class Field extends acf_field__group {
 
 	public function initialize() {
 		$this->name          = self::NAME;
-		$this->label         = __( 'Serialized Group', 'afzaliwp-acf-addon' );
+		$this->label         = __( 'Serialized Group', 'acf-tweaks-by-afzaliwp' );
 		$this->category      = 'layout';
-		$this->description   = __( 'Stores every sub field value together in one meta row instead of one row per sub field. Not queryable per sub field.', 'afzaliwp-acf-addon' );
+		$this->description   = __( 'Stores every sub field value together in one meta row instead of one row per sub field. Not queryable per sub field.', 'acf-tweaks-by-afzaliwp' );
 		$this->preview_image = acf_get_url() . '/assets/images/field-type-previews/field-preview-group.png';
-		$this->doc_url       = 'https://github.com/afzaliwp/afzaliwp-acf-addon/blob/main/docs/SERIALIZED-GROUP.md';
+		$this->doc_url       = 'https://github.com/afzaliwp/acf-tweaks-by-afzaliwp/blob/main/docs/SERIALIZED-GROUP.md';
 		$this->defaults      = array(
 			'sub_fields' => array(),
 			'layout'     => 'block',
@@ -179,7 +179,7 @@ final class Field extends acf_field__group {
 					"{$input}[{$sub_field['key']}]",
 					sprintf(
 						/* translators: %s: field type label. */
-						__( '%s fields cannot be stored inside a Serialized Group. Remove the field or move it out of the group.', 'afzaliwp-acf-addon' ),
+						__( '%s fields cannot be stored inside a Serialized Group. Remove the field or move it out of the group.', 'acf-tweaks-by-afzaliwp' ),
 						$this->type_label( $sub_field['type'] )
 					)
 				);
@@ -216,7 +216,7 @@ final class Field extends acf_field__group {
 			$this->settings_notice(
 				sprintf(
 					/* translators: %s: comma separated field type labels. */
-					__( 'These sub field types store their own data and will not be saved: %s. Move them out of the Serialized Group.', 'afzaliwp-acf-addon' ),
+					__( 'These sub field types store their own data and will not be saved: %s. Move them out of the Serialized Group.', 'acf-tweaks-by-afzaliwp' ),
 					implode( ', ', array_unique( $blocked ) )
 				),
 				'warning'
@@ -227,7 +227,7 @@ final class Field extends acf_field__group {
 			$this->settings_notice(
 				sprintf(
 					/* translators: %s: comma separated field type labels. */
-					__( 'These sub field types are saved but have not been validated with Serialized Group yet: %s.', 'afzaliwp-acf-addon' ),
+					__( 'These sub field types are saved but have not been validated with Serialized Group yet: %s.', 'acf-tweaks-by-afzaliwp' ),
 					implode( ', ', array_unique( $unvalidated ) )
 				),
 				'info'
@@ -555,7 +555,7 @@ final class Field extends acf_field__group {
 			'update_field(' . ( $field['name'] ?? 'field' ) . ')',
 			sprintf(
 				/* translators: %s: field type label. */
-				__( '%s fields cannot be stored inside a Serialized Group. The value was not saved.', 'afzaliwp-acf-addon' ),
+				__( '%s fields cannot be stored inside a Serialized Group. The value was not saved.', 'acf-tweaks-by-afzaliwp' ),
 				$this->type_label( $field['type'] )
 			),
 			'1.1.0'

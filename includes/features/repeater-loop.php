@@ -5,15 +5,15 @@
  * The definition is cheap to load. Elementor-facing classes are only autoloaded
  * once the feature is enabled and Elementor has initialised.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Features;
+namespace AfzaliWP\ACF_Tweaks\Features;
 
-use AfzaliWP\ACF_Addon\Features\Repeater_Loop\Loop_Skin;
-use AfzaliWP\ACF_Addon\Features\Repeater_Loop\Repeater_Image_Tag;
-use AfzaliWP\ACF_Addon\Features\Repeater_Loop\Repeater_Text_Tag;
-use AfzaliWP\ACF_Addon\Features\Repeater_Loop\Repeater_URL_Tag;
+use AfzaliWP\ACF_Tweaks\Features\Repeater_Loop\Loop_Skin;
+use AfzaliWP\ACF_Tweaks\Features\Repeater_Loop\Repeater_Image_Tag;
+use AfzaliWP\ACF_Tweaks\Features\Repeater_Loop\Repeater_Text_Tag;
+use AfzaliWP\ACF_Tweaks\Features\Repeater_Loop\Repeater_URL_Tag;
 use Elementor\Controls_Manager;
 
 defined( 'ABSPATH' ) || exit;
@@ -34,11 +34,11 @@ final class Repeater_Loop extends Abstract_Feature {
 	}
 
 	public function title(): string {
-		return __( 'ACF Repeater Loop', 'afzaliwp-acf-addon' );
+		return __( 'ACF Repeater Loop', 'acf-tweaks-by-afzaliwp' );
 	}
 
 	public function description(): string {
-		return __( 'Use ACF Repeater rows as the source of Elementor Pro Loop Grid and Loop Carousel, with dedicated dynamic tags for every subfield.', 'afzaliwp-acf-addon' );
+		return __( 'Use ACF Repeater rows as the source of Elementor Pro Loop Grid and Loop Carousel, with dedicated dynamic tags for every subfield.', 'acf-tweaks-by-afzaliwp' );
 	}
 
 	public function icon(): string {
@@ -56,7 +56,7 @@ final class Repeater_Loop extends Abstract_Feature {
 		$missing = array();
 
 		if ( defined( 'AFZALIWP_ACF_REPEATER_LOOP_VERSION' ) ) {
-			$missing[] = __( 'The old “AfzaliWP ACF Repeater Loop” plugin is still active. Deactivate it first.', 'afzaliwp-acf-addon' );
+			$missing[] = __( 'The old “AfzaliWP ACF Repeater Loop” plugin is still active. Deactivate it first.', 'acf-tweaks-by-afzaliwp' );
 		}
 
 		if ( ! defined( 'ELEMENTOR_VERSION' ) ) {
@@ -75,7 +75,7 @@ final class Repeater_Loop extends Abstract_Feature {
 	 * Cached because it is a meta scan; only ever called from the settings page.
 	 */
 	public function in_use(): bool {
-		$transient = 'afzaliwp_acf_addon_in_use_' . $this->id();
+		$transient = 'afzaliwp_acf_tweaks_in_use_' . $this->id();
 		$cached    = get_transient( $transient );
 
 		if ( false !== $cached ) {
@@ -109,7 +109,7 @@ final class Repeater_Loop extends Abstract_Feature {
 
 		$manager->register_group(
 			self::TAG_GROUP,
-			array( 'title' => __( 'AfzaliWP — ACF Repeater', 'afzaliwp-acf-addon' ) )
+			array( 'title' => __( 'AfzaliWP — ACF Repeater', 'acf-tweaks-by-afzaliwp' ) )
 		);
 
 		$manager->register( new Repeater_Text_Tag() );
@@ -134,25 +134,25 @@ final class Repeater_Loop extends Abstract_Feature {
 		$document->add_control(
 			'afzaliwp_acf_preview_source',
 			array(
-				'label'       => __( 'Preview repeater stored on', 'afzaliwp-acf-addon' ),
+				'label'       => __( 'Preview repeater stored on', 'acf-tweaks-by-afzaliwp' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'auto',
 				'options'     => array(
-					'auto'    => __( 'Elementor preview object', 'afzaliwp-acf-addon' ),
-					'options' => __( 'ACF Options Page', 'afzaliwp-acf-addon' ),
-					'custom'  => __( 'Custom ACF object ID', 'afzaliwp-acf-addon' ),
+					'auto'    => __( 'Elementor preview object', 'acf-tweaks-by-afzaliwp' ),
+					'options' => __( 'ACF Options Page', 'acf-tweaks-by-afzaliwp' ),
+					'custom'  => __( 'Custom ACF object ID', 'acf-tweaks-by-afzaliwp' ),
 				),
-				'description' => __( 'Where ACF saved the preview values. Usually use the category, post, or page selected in Elementor Preview Settings.', 'afzaliwp-acf-addon' ),
+				'description' => __( 'Where ACF saved the preview values. Usually use the category, post, or page selected in Elementor Preview Settings.', 'acf-tweaks-by-afzaliwp' ),
 			)
 		);
 
 		$document->add_control(
 			'afzaliwp_acf_preview_custom_object',
 			array(
-				'label'       => __( 'Custom object ID / key', 'afzaliwp-acf-addon' ),
+				'label'       => __( 'Custom object ID / key', 'acf-tweaks-by-afzaliwp' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => '123, term_45, product_cat_45',
-				'description' => __( 'The object holding the values, not the repeater name.', 'afzaliwp-acf-addon' ),
+				'description' => __( 'The object holding the values, not the repeater name.', 'acf-tweaks-by-afzaliwp' ),
 				'condition'   => array( 'afzaliwp_acf_preview_source' => 'custom' ),
 			)
 		);
@@ -160,11 +160,11 @@ final class Repeater_Loop extends Abstract_Feature {
 		$document->add_control(
 			'afzaliwp_acf_preview_row',
 			array(
-				'label'       => __( 'Preview row number', 'afzaliwp-acf-addon' ),
+				'label'       => __( 'Preview row number', 'acf-tweaks-by-afzaliwp' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => 1,
 				'min'         => 1,
-				'description' => __( 'The repeater is detected from each dynamic tag field. Starts at 1. Click Apply below.', 'afzaliwp-acf-addon' ),
+				'description' => __( 'The repeater is detected from each dynamic tag field. Starts at 1. Click Apply below.', 'acf-tweaks-by-afzaliwp' ),
 			)
 		);
 	}
@@ -181,6 +181,6 @@ final class Repeater_Loop extends Abstract_Feature {
 	}
 
 	public function flush_usage_cache(): void {
-		delete_transient( 'afzaliwp_acf_addon_in_use_' . $this->id() );
+		delete_transient( 'afzaliwp_acf_tweaks_in_use_' . $this->id() );
 	}
 }

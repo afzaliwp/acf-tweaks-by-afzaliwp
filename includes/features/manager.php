@@ -5,13 +5,13 @@
  * The registry is a filterable list of class names. Instances are created once,
  * on demand, and only enabled + runnable features are wired into WordPress.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Features;
+namespace AfzaliWP\ACF_Tweaks\Features;
 
-use AfzaliWP\ACF_Addon\Plugin;
-use AfzaliWP\ACF_Addon\Traits\Singleton;
+use AfzaliWP\ACF_Tweaks\Plugin;
+use AfzaliWP\ACF_Tweaks\Traits\Singleton;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -58,7 +58,7 @@ final class Manager {
 			return $this->features;
 		}
 
-		$classes         = (array) apply_filters( 'afzaliwp_acf_addon_features', self::DEFAULT_FEATURES );
+		$classes         = (array) apply_filters( 'afzaliwp_acf_tweaks_features', self::DEFAULT_FEATURES );
 		$this->features = array();
 
 		foreach ( array_unique( $classes ) as $class ) {

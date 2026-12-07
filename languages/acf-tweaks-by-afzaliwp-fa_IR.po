@@ -1,10 +1,10 @@
-# Translation of the AfzaliWP ACF Addon plugin (Farsi / Persian).
+# Translation of the ACF Tweaks by AfzaliWP plugin (Farsi / Persian).
 # Copyright (C) 2026 Mohammad Afzali
-# This file is distributed under the same license as the AfzaliWP ACF Addon package.
+# This file is distributed under the same license as the ACF Tweaks by AfzaliWP package.
 msgid ""
 msgstr ""
-"Project-Id-Version: AfzaliWP ACF Addon 1.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/afzaliwp/afzaliwp-acf-addon/issues\n"
+"Project-Id-Version: ACF Tweaks by AfzaliWP 1.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/afzaliwp/acf-tweaks-by-afzaliwp/issues\n"
 "POT-Creation-Date: 2026-12-07T14:32:00+03:30\n"
 "PO-Revision-Date: 2026-12-07T14:32:00+03:30\n"
 "Last-Translator: Mohammad Afzali\n"
@@ -15,11 +15,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n==0 || n==1);\n"
 "X-Generator: php bin/i18n.php\n"
-"X-Domain: afzaliwp-acf-addon\n"
+"X-Domain: acf-tweaks-by-afzaliwp\n"
 
 #. Plugin Name of the plugin
-msgid "AfzaliWP ACF Addon"
-msgstr "افزونهٔ ACF افضلی وردپرس"
+msgid "ACF Tweaks by AfzaliWP"
+msgstr "سفارشی‌سازی‌های ACF افضلی وردپرس"
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
@@ -27,8 +27,8 @@ msgid "https://afzaliwp.com"
 msgstr "https://afzaliwp.com"
 
 #. Description of the plugin
-msgid "Modular extensions for Advanced Custom Fields. Turn each feature on or off from the AfzaliWP Addon screen under the ACF menu."
-msgstr "افزوده‌هایی ماژولار برای Advanced Custom Fields. هر ویژگی را از صفحهٔ «افزونهٔ افضلی وردپرس» در منوی ACF روشن یا خاموش کنید."
+msgid "Tweaks and extensions for Advanced Custom Fields. Turn each feature on or off from the ACF Tweaks screen under the ACF menu."
+msgstr "تغییرهای کوچک و افزوده‌هایی برای Advanced Custom Fields. هر ویژگی را از صفحهٔ «سفارشی‌سازی‌های ACF» در منوی ACF روشن یا خاموش کنید."
 
 #. Author of the plugin
 msgid "Mohammad Afzali"
@@ -65,17 +65,14 @@ msgstr "تکرارگر ACF — متن"
 msgid "ACF Repeater — URL"
 msgstr "تکرارگر ACF — نشانی"
 
+msgid "ACF Tweaks"
+msgstr "سفارشی‌سازی‌های ACF"
+
 msgid "About"
 msgstr "درباره"
 
-msgid "Addon sections"
-msgstr "بخش‌های افزونه"
-
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
-
-msgid "AfzaliWP Addon"
-msgstr "افزونهٔ افضلی وردپرس"
 
 msgid "AfzaliWP — ACF Repeater"
 msgstr "افضلی وردپرس — تکرارگر ACF"
@@ -109,9 +106,6 @@ msgstr "حمایت مالی"
 
 msgid "Elementor preview object"
 msgstr "آبجکت پیش‌نمایش المنتور"
-
-msgid "Extensions for Advanced Custom Fields"
-msgstr "افزوده‌هایی برای Advanced Custom Fields"
 
 msgid "Features"
 msgstr "ویژگی‌ها"
@@ -235,6 +229,12 @@ msgstr "آنچه لازم دارید را روشن کنید. بقیه بارگذ
 msgid "Turning off a feature that you have already used on this site stops everything you built with it. If you are not sure, do not turn it off."
 msgstr "خاموش کردن ویژگی‌ای که پیش‌تر در این سایت از آن استفاده کرده‌اید، هر چه با آن ساخته‌اید را از کار می‌اندازد. اگر مطمئن نیستید، خاموشش نکنید."
 
+msgid "Tweaks and extensions for Advanced Custom Fields"
+msgstr "تغییرهای کوچک و افزوده‌هایی برای Advanced Custom Fields"
+
+msgid "Tweaks sections"
+msgstr "بخش‌های سفارشی‌سازی"
+
 msgid "Unknown feature."
 msgstr "ویژگی ناشناخته است."
 
@@ -267,8 +267,8 @@ msgstr "جایی که ACF مقادیر تکرارگر را ذخیره کرده �
 msgid "Which repeater field to read from the location selected above."
 msgstr "کدام فیلد تکرارگر از مکان انتخاب‌شده در بالا خوانده شود."
 
-msgid "Who builds AfzaliWP Addon and where the project lives."
-msgstr "سازندهٔ افزونهٔ افضلی وردپرس و محل پروژه را بشناسید."
+msgid "Who builds ACF Tweaks and where the project lives."
+msgstr "سازندهٔ سفارشی‌سازی‌های ACF و محل پروژه را بشناسید."
 
 #. translators: 1: WordPress version, 2: PHP version.
 #, php-format

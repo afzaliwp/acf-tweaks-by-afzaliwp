@@ -13,7 +13,7 @@
  *                                                 │  └ saves per group (default 20)
  *                                                 └ sub fields per group (default 10)
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
 if ( ! defined( 'ABSPATH' ) || ! function_exists( 'acf_register_field_type' ) ) {
@@ -21,8 +21,8 @@ if ( ! defined( 'ABSPATH' ) || ! function_exists( 'acf_register_field_type' ) ) 
 	exit( 1 );
 }
 
-if ( ! class_exists( \AfzaliWP\ACF_Addon\Features\Serialized_Group\Field::class ) ) {
-	fwrite( STDERR, "AfzaliWP ACF Addon is not active, or the Serialized Group feature is off.\n" );
+if ( ! class_exists( \AfzaliWP\ACF_Tweaks\Features\Serialized_Group\Field::class ) ) {
+	fwrite( STDERR, "ACF Tweaks by AfzaliWP is not active, or the Serialized Group feature is off.\n" );
 	exit( 1 );
 }
 

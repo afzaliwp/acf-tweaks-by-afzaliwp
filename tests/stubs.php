@@ -4,7 +4,7 @@
  *
  * Every test is a plain PHP script: php tests/<name>.php
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
 namespace {
@@ -57,6 +57,7 @@ namespace {
 
 	function add_action( $hook, $callback, $priority = 10, $accepted_args = 1 ) { afza_test_hooks()[ $hook ][ $priority ][] = $callback; }
 	function add_filter( $hook, $callback, $priority = 10, $accepted_args = 1 ) { afza_test_hooks()[ $hook ][ $priority ][] = $callback; }
+	function register_activation_hook( $file, $callback ) { afza_test_hooks()['register_activation_hook'][10][] = $callback; }
 	function remove_filter( $hook, $callback, $priority = 10 ) {}
 	/** Runs the callbacks registered on a filter, lowest priority first (no variation magic). */
 	function apply_filters( $hook, $value, ...$args ) {
@@ -81,6 +82,7 @@ namespace {
 	function get_option( $name, $default = false ) { return array_key_exists( $name, $GLOBALS['afza_test']['options'] ) ? $GLOBALS['afza_test']['options'][ $name ] : $default; }
 	function update_option( $name, $value, $autoload = null ) { $GLOBALS['afza_test']['options'][ $name ] = $value; return true; }
 	function delete_option( $name ) { unset( $GLOBALS['afza_test']['options'][ $name ] ); return true; }
+	function add_option( $name, $value = '', $deprecated = '', $autoload = null ) { $GLOBALS['afza_test']['options'][ $name ] = $value; return true; }
 	function get_transient( $name ) { return $GLOBALS['afza_test']['transients'][ $name ] ?? false; }
 	function set_transient( $name, $value, $expiration = 0 ) { $GLOBALS['afza_test']['transients'][ $name ] = $value; return true; }
 	function delete_transient( $name ) { unset( $GLOBALS['afza_test']['transients'][ $name ] ); return true; }

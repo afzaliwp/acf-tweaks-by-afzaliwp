@@ -2,10 +2,10 @@
 /**
  * Elementor Pro Loop Grid / Loop Carousel skin backed by an ACF Repeater.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Features\Repeater_Loop;
+namespace AfzaliWP\ACF_Tweaks\Features\Repeater_Loop;
 
 use Elementor\Controls_Manager;
 use ElementorPro\Modules\LoopBuilder\Documents\Loop as Loop_Document;
@@ -25,7 +25,7 @@ final class Loop_Skin extends Skin_Loop_Base {
 	}
 
 	public function get_title(): string {
-		return __( 'ACF Repeater — AfzaliWP', 'afzaliwp-acf-addon' );
+		return __( 'ACF Repeater — AfzaliWP', 'acf-tweaks-by-afzaliwp' );
 	}
 
 	public function register_query_controls( Loop_Widget_Base $widget ): void {
@@ -34,25 +34,25 @@ final class Loop_Skin extends Skin_Loop_Base {
 		$this->add_control(
 			'source_mode',
 			array(
-				'label'       => __( 'Repeater stored on', 'afzaliwp-acf-addon' ),
+				'label'       => __( 'Repeater stored on', 'acf-tweaks-by-afzaliwp' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'auto',
 				'options'     => array(
-					'auto'    => __( 'Automatic / current object', 'afzaliwp-acf-addon' ),
-					'options' => __( 'ACF Options Page', 'afzaliwp-acf-addon' ),
-					'custom'  => __( 'Custom ACF object ID', 'afzaliwp-acf-addon' ),
+					'auto'    => __( 'Automatic / current object', 'acf-tweaks-by-afzaliwp' ),
+					'options' => __( 'ACF Options Page', 'acf-tweaks-by-afzaliwp' ),
+					'custom'  => __( 'Custom ACF object ID', 'acf-tweaks-by-afzaliwp' ),
 				),
-				'description' => __( 'Where ACF saved the repeater values. Automatic uses the current category, Shop page, post, or page.', 'afzaliwp-acf-addon' ),
+				'description' => __( 'Where ACF saved the repeater values. Automatic uses the current category, Shop page, post, or page.', 'acf-tweaks-by-afzaliwp' ),
 			)
 		);
 
 		$this->add_control(
 			'custom_object',
 			array(
-				'label'       => __( 'Custom object ID / key', 'afzaliwp-acf-addon' ),
+				'label'       => __( 'Custom object ID / key', 'acf-tweaks-by-afzaliwp' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => '123, term_45, product_cat_45',
-				'description' => __( 'The object holding the values, not the repeater name. Examples: page ID 123, term_45, product_cat_45, user_7, or option.', 'afzaliwp-acf-addon' ),
+				'description' => __( 'The object holding the values, not the repeater name. Examples: page ID 123, term_45, product_cat_45, user_7, or option.', 'acf-tweaks-by-afzaliwp' ),
 				'condition'   => array( $this->get_control_id( 'source_mode' ) => 'custom' ),
 			)
 		);
@@ -60,18 +60,18 @@ final class Loop_Skin extends Skin_Loop_Base {
 		$this->add_control(
 			'repeater_field',
 			array(
-				'label'       => __( 'Repeater field', 'afzaliwp-acf-addon' ),
+				'label'       => __( 'Repeater field', 'acf-tweaks-by-afzaliwp' ),
 				'type'        => Controls_Manager::SELECT2,
 				'label_block' => true,
 				'options'     => Field_Registry::repeater_options(),
-				'description' => __( 'Which repeater field to read from the location selected above.', 'afzaliwp-acf-addon' ),
+				'description' => __( 'Which repeater field to read from the location selected above.', 'acf-tweaks-by-afzaliwp' ),
 			)
 		);
 
 		$this->add_control(
 			'offset',
 			array(
-				'label'   => __( 'Skip rows', 'afzaliwp-acf-addon' ),
+				'label'   => __( 'Skip rows', 'acf-tweaks-by-afzaliwp' ),
 				'type'    => Controls_Manager::NUMBER,
 				'default' => 0,
 				'min'     => 0,
@@ -81,7 +81,7 @@ final class Loop_Skin extends Skin_Loop_Base {
 		$this->add_control(
 			'reverse',
 			array(
-				'label'        => __( 'Reverse ACF order', 'afzaliwp-acf-addon' ),
+				'label'        => __( 'Reverse ACF order', 'acf-tweaks-by-afzaliwp' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 			)
@@ -91,7 +91,7 @@ final class Loop_Skin extends Skin_Loop_Base {
 			'note',
 			array(
 				'type'            => Controls_Manager::RAW_HTML,
-				'raw'             => __( 'Use AfzaliWP ACF Repeater dynamic tags inside the Loop Item. For archive previews, select a sample archive in Elementor Preview Settings.', 'afzaliwp-acf-addon' ),
+				'raw'             => __( 'Use AfzaliWP ACF Repeater dynamic tags inside the Loop Item. For archive previews, select a sample archive in Elementor Preview Settings.', 'acf-tweaks-by-afzaliwp' ),
 				'content_classes' => 'elementor-descriptor',
 			)
 		);

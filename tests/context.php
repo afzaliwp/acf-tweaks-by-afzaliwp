@@ -8,9 +8,9 @@
 namespace {
 	require __DIR__ . '/stubs.php';
 	require __DIR__ . '/stubs-acf.php';
-	require dirname( __DIR__ ) . '/afzaliwp-acf-addon.php';
+	require dirname( __DIR__ ) . '/acf-tweaks-by-afzaliwp.php';
 
-	use AfzaliWP\ACF_Addon\Features\Repeater_Loop\Row_Context;
+	use AfzaliWP\ACF_Tweaks\Features\Repeater_Loop\Row_Context;
 
 	$GLOBALS['afza_test']['fields'] = array(
 		'field_repeater' => array(

@@ -2,10 +2,10 @@
 /**
  * Resolves the object a repeater is stored on.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Features\Repeater_Loop;
+namespace AfzaliWP\ACF_Tweaks\Features\Repeater_Loop;
 
 defined( 'ABSPATH' ) || exit;
 

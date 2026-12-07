@@ -1,4 +1,4 @@
-# Community Plan — AfzaliWP ACF Addon
+# Community Plan — ACF Tweaks by AfzaliWP
 
 Niche: ACF data as a first-class source for Elementor Pro Loop Grid / Loop Carousel
 (now: Repeater; roadmap: Flexible Content, nested repeaters, relationships).
@@ -19,7 +19,7 @@ Off-repo: JetEngine Listing Grid (Crocoblock, premium) — biggest feature set.
 ## Feature roadmap — priority order
 
 Ship free what others charge for. Every item below is one `Feature` class in
-`includes/features/` with its own switch on the AfzaliWP Addon screen.
+`includes/features/` with its own switch on the ACF Tweaks screen.
 
 1. **Nested repeaters** — biggest gap, everyone charges for it (enhances `Repeater_Loop`)
 2. **Flexible Content as loop source** — #2 paid feature everywhere (new feature, reuses `Source`, `Row_Context`, dynamic tags)
@@ -37,7 +37,7 @@ Group ⇄ Serialized Group migration command (see `docs/SERIALIZED-GROUP.md`).
 
 | Gap (original `afzaliwp-acf-repeater-loop`) | Status |
 |---|---|
-| No i18n, all strings hardcoded English | Done — text domain `afzaliwp-acf-addon`, `Domain Path: /languages`, complete `fa_IR` translation (`languages/afzaliwp-acf-addon-fa_IR.*`), `php bin/i18n.php` to regenerate |
+| No i18n, all strings hardcoded English | Done — text domain `acf-tweaks-by-afzaliwp`, `Domain Path: /languages`, complete `fa_IR` translation (`languages/acf-tweaks-by-afzaliwp-fa_IR.*`), `php bin/i18n.php` to regenerate |
 | `readme.txt` missing FAQ / Changelog / Installation | Done — Screenshots still TODO |
 | No banner / icon / screenshot assets (wp.org `assets/` folder, 1254×500 banner + 256×256 icon) | TODO |
 | Run [Plugin Check](https://wordpress.org/plugins/plugin-check/) before submission | TODO |
@@ -46,7 +46,7 @@ Group ⇄ Serialized Group migration command (see `docs/SERIALIZED-GROUP.md`).
 ## Community participation
 
 - Answer the wp.org support forum within 48h — competitor 5-star reviews praise support, not code.
-- Public GitHub repo (`afzaliwp/afzaliwp-acf-addon`), accept PRs. One feature per class keeps PRs small.
+- Public GitHub repo (`afzaliwp/acf-tweaks-by-afzaliwp`), accept PRs. One feature per class keeps PRs small.
 - Ship `fa_IR` ourselves; let translate.wordpress.org handle the rest.
 - Bump `Tested up to` every WP major release.
 - Changelog entry every release, even small.

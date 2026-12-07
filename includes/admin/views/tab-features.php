@@ -5,7 +5,7 @@
  * All strings the script needs live in data attributes so everything stays
  * translatable with the regular text domain.
  *
- * @package AfzaliWP\ACF_Addon\Admin\Views
+ * @package AfzaliWP\ACF_Tweaks\Admin\Views
  *
  * @var array $features Row data from Page::render_features().
  */
@@ -13,15 +13,15 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="afza-panel__head">
-	<h2 class="afza-panel__title"><?php esc_html_e( 'Features', 'afzaliwp-acf-addon' ); ?></h2>
-	<p class="afza-panel__intro"><?php esc_html_e( 'Turn on what you need. Everything else stays unloaded.', 'afzaliwp-acf-addon' ); ?></p>
+	<h2 class="afza-panel__title"><?php esc_html_e( 'Features', 'acf-tweaks-by-afzaliwp' ); ?></h2>
+	<p class="afza-panel__intro"><?php esc_html_e( 'Turn on what you need. Everything else stays unloaded.', 'acf-tweaks-by-afzaliwp' ); ?></p>
 </div>
 
 <div class="afza-notice">
 	<span class="dashicons dashicons-warning" aria-hidden="true"></span>
 	<div>
-		<strong><?php esc_html_e( 'Not sure whether you use a feature? Leave it on.', 'afzaliwp-acf-addon' ); ?></strong>
-		<p><?php esc_html_e( 'Turning off a feature that you have already used on this site stops everything you built with it. If you are not sure, do not turn it off.', 'afzaliwp-acf-addon' ); ?></p>
+		<strong><?php esc_html_e( 'Not sure whether you use a feature? Leave it on.', 'acf-tweaks-by-afzaliwp' ); ?></strong>
+		<p><?php esc_html_e( 'Turning off a feature that you have already used on this site stops everything you built with it. If you are not sure, do not turn it off.', 'acf-tweaks-by-afzaliwp' ); ?></p>
 	</div>
 </div>
 
@@ -41,12 +41,12 @@ defined( 'ABSPATH' ) || exit;
 				<?php if ( $in_use || $blocked ) : ?>
 					<ul class="afza-feature__meta">
 						<?php if ( $in_use ) : ?>
-							<li class="afza-pill afza-pill--use"><?php esc_html_e( 'In use', 'afzaliwp-acf-addon' ); ?></li>
+							<li class="afza-pill afza-pill--use"><?php esc_html_e( 'In use', 'acf-tweaks-by-afzaliwp' ); ?></li>
 						<?php endif; ?>
 						<?php if ( $blocked ) : ?>
 							<li class="afza-pill afza-pill--warn">
 								<span class="dashicons dashicons-warning" aria-hidden="true"></span>
-								<?php echo esc_html( sprintf( /* translators: %s: list of missing requirements. */ __( 'Requires %s', 'afzaliwp-acf-addon' ), implode( ', ', $feature['blocked'] ) ) ); ?>
+								<?php echo esc_html( sprintf( /* translators: %s: list of missing requirements. */ __( 'Requires %s', 'acf-tweaks-by-afzaliwp' ), implode( ', ', $feature['blocked'] ) ) ); ?>
 							</li>
 						<?php endif; ?>
 					</ul>
@@ -82,8 +82,8 @@ defined( 'ABSPATH' ) || exit;
 		<h2 class="afza-dialog__title" id="afza-dialog-title"></h2>
 		<p class="afza-dialog__message" id="afza-dialog-message"></p>
 		<div class="afza-dialog__actions">
-			<button type="submit" class="button button-secondary" value="cancel"><?php esc_html_e( 'Cancel', 'afzaliwp-acf-addon' ); ?></button>
-			<button type="submit" class="button button-primary afza-dialog__confirm" value="confirm"><?php esc_html_e( 'Turn off', 'afzaliwp-acf-addon' ); ?></button>
+			<button type="submit" class="button button-secondary" value="cancel"><?php esc_html_e( 'Cancel', 'acf-tweaks-by-afzaliwp' ); ?></button>
+			<button type="submit" class="button button-primary afza-dialog__confirm" value="confirm"><?php esc_html_e( 'Turn off', 'acf-tweaks-by-afzaliwp' ); ?></button>
 		</div>
 	</form>
 </dialog>

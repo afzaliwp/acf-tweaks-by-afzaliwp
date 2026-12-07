@@ -1,14 +1,14 @@
 <?php
 /**
- * Registers the "AfzaliWP Addon" submenu under ACF and loads assets only there.
+ * Registers the "ACF Tweaks" submenu under ACF and loads assets only there.
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
-namespace AfzaliWP\ACF_Addon\Admin;
+namespace AfzaliWP\ACF_Tweaks\Admin;
 
-use AfzaliWP\ACF_Addon\Plugin;
-use AfzaliWP\ACF_Addon\Traits\Singleton;
+use AfzaliWP\ACF_Tweaks\Plugin;
+use AfzaliWP\ACF_Tweaks\Traits\Singleton;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,11 +16,11 @@ final class Menu {
 
 	use Singleton;
 
-	public const PAGE_SLUG = 'afzaliwp-acf-addon';
+	public const PAGE_SLUG = 'acf-tweaks-by-afzaliwp';
 
 	private const PARENT_SLUG = 'edit.php?post_type=acf-field-group';
 
-	private const HANDLE = 'afzaliwp-acf-addon-admin';
+	private const HANDLE = 'acf-tweaks-by-afzaliwp-admin';
 
 	private string $hook_suffix = '';
 
@@ -35,12 +35,10 @@ final class Menu {
 			return;
 		}
 
-		$title = __( 'AfzaliWP Addon', 'afzaliwp-acf-addon' );
-
 		$this->hook_suffix = add_submenu_page(
 			self::PARENT_SLUG,
-			$title,
-			$title,
+			__( 'ACF Tweaks by AfzaliWP', 'acf-tweaks-by-afzaliwp' ),
+			__( 'ACF Tweaks', 'acf-tweaks-by-afzaliwp' ),
 			Plugin::capability(),
 			self::PAGE_SLUG,
 			array( Page::instance(), 'render' )
@@ -55,9 +53,9 @@ final class Menu {
 			return;
 		}
 
-		wp_enqueue_style( self::HANDLE, AFZALIWP_ACF_ADDON_URL . 'assets/css/admin.css', array(), self::version( 'assets/css/admin.css' ) );
-		wp_enqueue_script( self::HANDLE, AFZALIWP_ACF_ADDON_URL . 'assets/js/admin.js', array(), self::version( 'assets/js/admin.js' ), true );
-		wp_add_inline_script( self::HANDLE, 'window.AfzaliWPACFAddon = ' . wp_json_encode( Page::instance()->script_data() ) . ';', 'before' );
+		wp_enqueue_style( self::HANDLE, AFZALIWP_ACF_TWEAKS_URL . 'assets/css/admin.css', array(), self::version( 'assets/css/admin.css' ) );
+		wp_enqueue_script( self::HANDLE, AFZALIWP_ACF_TWEAKS_URL . 'assets/js/admin.js', array(), self::version( 'assets/js/admin.js' ), true );
+		wp_add_inline_script( self::HANDLE, 'window.AfzaliWPACFTweaks = ' . wp_json_encode( Page::instance()->script_data() ) . ';', 'before' );
 	}
 
 	/**
@@ -68,7 +66,7 @@ final class Menu {
 	 * @return int|string
 	 */
 	private static function version( string $relative ) {
-		$mtime = filemtime( AFZALIWP_ACF_ADDON_DIR . $relative );
-		return $mtime ? $mtime : AFZALIWP_ACF_ADDON_VERSION;
+		$mtime = filemtime( AFZALIWP_ACF_TWEAKS_DIR . $relative );
+		return $mtime ? $mtime : AFZALIWP_ACF_TWEAKS_VERSION;
 	}
 }

@@ -10,7 +10,7 @@
  *
  *   wp eval-file tests/integration/serialized-group.php
  *
- * @package AfzaliWP\ACF_Addon
+ * @package AfzaliWP\ACF_Tweaks
  */
 
 if ( ! defined( 'ABSPATH' ) || ! function_exists( 'acf_register_field_type' ) ) {
@@ -18,8 +18,8 @@ if ( ! defined( 'ABSPATH' ) || ! function_exists( 'acf_register_field_type' ) ) 
 	exit( 1 );
 }
 
-if ( ! class_exists( \AfzaliWP\ACF_Addon\Features\Serialized_Group\Field::class ) ) {
-	fwrite( STDERR, "AfzaliWP ACF Addon is not active, or the Serialized Group feature is off.\n" );
+if ( ! class_exists( \AfzaliWP\ACF_Tweaks\Features\Serialized_Group\Field::class ) ) {
+	fwrite( STDERR, "ACF Tweaks by AfzaliWP is not active, or the Serialized Group feature is off.\n" );
 	exit( 1 );
 }
 
@@ -34,7 +34,7 @@ $check = static function ( bool $condition, string $message ) use ( $fail ): voi
 	}
 };
 
-$type = \AfzaliWP\ACF_Addon\Features\Serialized_Group\Field::NAME;
+$type = \AfzaliWP\ACF_Tweaks\Features\Serialized_Group\Field::NAME;
 
 /*
  * Field group: one Serialized Group with every Phase 1 sub field type plus two

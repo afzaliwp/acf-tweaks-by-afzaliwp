@@ -8,13 +8,13 @@
 namespace {
 	require __DIR__ . '/stubs.php';
 
-	require dirname( __DIR__ ) . '/afzaliwp-acf-addon.php';
+	require dirname( __DIR__ ) . '/acf-tweaks-by-afzaliwp.php';
 
-	afza_test_assert( ! class_exists( 'AfzaliWP\ACF_Addon\Features\Repeater_Loop\Loop_Skin', false ), 'nothing loaded at file include' );
+	afza_test_assert( ! class_exists( 'AfzaliWP\ACF_Tweaks\Features\Repeater_Loop\Loop_Skin', false ), 'nothing loaded at file include' );
 	afza_test_assert( ! empty( afza_test_hooks()['plugins_loaded'][20] ), 'boot deferred to plugins_loaded' );
 
-	use AfzaliWP\ACF_Addon\Features\Manager;
-	use AfzaliWP\ACF_Addon\Plugin;
+	use AfzaliWP\ACF_Tweaks\Features\Manager;
+	use AfzaliWP\ACF_Tweaks\Plugin;
 
 	// No ACF: the guard must stop the boot and schedule an admin notice instead.
 	Plugin::instance()->boot();
@@ -38,7 +38,7 @@ namespace {
 	afza_test_reset_singleton( Manager::class );
 	Plugin::instance()->boot();
 	afza_test_assert( ! empty( afza_test_hooks()['elementor/init'][20] ), 'elementor/init initializer registered' );
-	afza_test_assert( ! class_exists( 'AfzaliWP\ACF_Addon\Features\Repeater_Loop\Loop_Skin', false ), 'Elementor skin still not loaded' );
+	afza_test_assert( ! class_exists( 'AfzaliWP\ACF_Tweaks\Features\Repeater_Loop\Loop_Skin', false ), 'Elementor skin still not loaded' );
 
 	// The legacy plugin still being active blocks the feature.
 	define( 'AFZALIWP_ACF_REPEATER_LOOP_VERSION', '0.1.9' );
