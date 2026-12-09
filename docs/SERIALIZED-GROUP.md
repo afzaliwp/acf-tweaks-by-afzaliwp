@@ -42,9 +42,9 @@ WordPress serializes the array itself (`maybe_serialize`); nothing is encoded by
 | `initialize()` | name/label/category, export-import filters | same, under its own type name, plus the interception hooks below |
 | `render_field()`, `render_field_settings()`, `validate_value()`, `format_value()`, `get_rest_schema()`, `format_value_for_rest()`, export/import | inherited | inherited (`render_field_settings` adds a notice for unsupported sub field types; `validate_value` blocks them) |
 | `load_value()` | one meta read per sub field | reads the array; rebuilds `[ sub_key => value ]`; runs each sub field's `acf/load_value` chain; nested groups convert recursively |
-| `update_value()` | one `acf_update_value()` per sub field | builds `[ sub_name => value ]` running each sub field's `acf/update_value` chain; sub fields missing from the input keep their stored value; keys of removed sub fields are dropped; returns the array for ACF to persist |
+| `update_value()` | one `acf_update_value()` per sub field | builds `[ sub_name => value ]` running each sub field's `acf/update_value` chain; sub fields missing from the input keep their stored value; keys of removed sub fields are dropped; flushes the sub fields' formatted-value caches (ACF only flushes the parent); returns the array for ACF to persist |
 | `delete_value()` | deletes each sub field's meta | forwards `acf/delete_value` to leaf sub fields (type cleanup) with DB-style names; ACF then deletes the two rows |
-| `intercept_sub_update` (`acf/pre_update_value`) | — | direct writes to a sub field (`update_field( 'field_key' )`, `update_field( 'hero_title' )`, `update_sub_field()`) are merged into the parent array; blocked types are refused |
+| `intercept_sub_update` (`acf/pre_update_value`) | — | direct writes to a sub field (`update_field( 'field_key' )`, `update_field( 'hero_title' )`) are merged into the parent array; blocked types are refused |
 | `intercept_sub_delete` (`acf/delete_value`, priority 5) | — | `delete_field( 'hero_title' )` / `delete_sub_field()` removes the key, cleanup still runs |
 | `intercept_load_reference` (`acf/load_reference`) | — | resolves DB-style sub field names to keys |
 | `intercept_sub_load` (`acf/pre_load_value`) | — | `get_field( 'hero_title' )` reads from the array |
@@ -62,7 +62,7 @@ No metadata API is wrapped.
 | `get_post_meta( $post_id, 'hero', true )` | Raw stored array keyed by names |
 | `update_field( 'hero', […] )` / `update_field( 'field_hero', […] )` | Works with sub field keys **or** names; partial arrays keep untouched sub fields |
 | `get_field( 'hero_title' )`, `update_field( 'hero_title' )`, `delete_field( 'hero_title' )` | Works by DB-style name (request map) and by field key |
-| `update_sub_field( [ 'field_hero', 'field_title' ], … )`, `delete_sub_field()` | Works; never creates sub field meta rows |
+| `update_sub_field()`, `delete_sub_field()` | Repeater-only in ACF itself (needs a row index). For groups use `update_field( 'hero_title', … )` / `delete_field( 'hero_title' )` |
 | `have_rows( 'hero' )` / `the_row()` / `get_sub_field()` | Works (one iteration, like native) |
 | `get_fields()`, `get_field_object()` | Works |
 | `acf_form()` | Same save pipeline as the admin form |

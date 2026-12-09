@@ -64,6 +64,8 @@ namespace {
 	);
 	afza_test_assert( array( 'title' => 'Hello', 'count' => 20, 'inner' => array( 'x' => 'deep' ) ) === $stored, 'one array keyed by sub field names, types processed' );
 	afza_test_assert( array() === $GLOBALS['afza_test']['meta'], 'update_value does not write meta itself (ACF persists the return value)' );
+	$flushed = $GLOBALS['afza_test']['flush'];
+	afza_test_assert( in_array( '5:hero_title', $flushed, true ) && in_array( '5:hero_inner_x', $flushed, true ) && in_array( '5:hero_inner', $flushed, true ), 'formatted-value caches of sub fields (nested included) are flushed' );
 
 	// ACF core persists the return value + reference.
 	acf_update_metadata( 5, 'hero', $stored );

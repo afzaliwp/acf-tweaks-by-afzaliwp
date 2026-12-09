@@ -139,7 +139,13 @@ final class Field extends acf_field__group {
 			return null;
 		}
 
-		return $this->build_stored( $value, $post_id, $field );
+		$stored = $this->build_stored( $value, $post_id, $field );
+
+		// ACF flushes only this field after persisting; sub field values live in the
+		// same row, so their formatted-value caches ({post}:hero_title:formatted) go stale otherwise.
+		$this->flush_sub_caches( $post_id, $field );
+
+		return $stored;
 	}
 
 	/**
@@ -159,6 +165,8 @@ final class Field extends acf_field__group {
 		} finally {
 			self::$deleting = false;
 		}
+
+		$this->flush_sub_caches( $post_id, $field );
 	}
 
 	/**
@@ -280,6 +288,7 @@ final class Field extends acf_field__group {
 		}
 
 		$this->persist( $stored, $post_id, $root );
+		acf_flush_value_cache( $post_id, $root['name'] . '_' . implode( '_', $path ) );
 		return true;
 	}
 
@@ -356,6 +365,7 @@ final class Field extends acf_field__group {
 		$stored              = $this->stored( $post_id, $root );
 		$this->path_remove( $stored, $path );
 		$this->persist( $stored, $post_id, $root );
+		acf_flush_value_cache( $post_id, $root['name'] . '_' . implode( '_', $path ) );
 	}
 
 	/**
@@ -618,6 +628,25 @@ final class Field extends acf_field__group {
 		}
 
 		unset( $stored[ $key ] );
+	}
+
+	/**
+	 * Clears ACF's in-request formatted-value cache of every sub field (memory only).
+	 */
+	private function flush_sub_caches( $post_id, array $field ) {
+		if ( empty( $field['sub_fields'] ) ) {
+			return;
+		}
+
+		$field = $this->prepare_field_for_db( $field );
+
+		foreach ( $field['sub_fields'] as $sub_field ) {
+			acf_flush_value_cache( $post_id, $sub_field['name'] );
+
+			if ( ! empty( $sub_field['sub_fields'] ) ) {
+				$this->flush_sub_caches( $post_id, $sub_field );
+			}
+		}
 	}
 
 	/** ACF 6.4+ routes meta through MetaLocation helpers; older versions use the name-based ones. */

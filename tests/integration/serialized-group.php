@@ -259,7 +259,7 @@ try {
 	// 8. Direct sub field writes never create their own rows.
 	update_field( 'field_afza_title', 'Direct', $post_id );
 	update_field( 'hero_url', 'https://afzaliwp.com/direct', $post_id );
-	update_sub_field( array( 'field_afza_hero', 'field_afza_radio' ), 'one', $post_id );
+	update_field( 'field_afza_radio', 'one', $post_id ); // update_sub_field() is repeater-only in ACF (needs a row index); sub fields of groups are updated by key or name.
 	update_field( 'field_afza_inner_x', 'deep', $post_id );
 	update_field( 'hero_number', '42', $post_id );
 	$check( 'Direct' === get_field( 'hero', $post_id )['title'] && 'https://afzaliwp.com/direct' === get_field( 'hero', $post_id )['url'] && 'one' === get_field( 'hero', $post_id )['radio'] && 'deep' === get_field( 'hero', $post_id )['inner']['x'] && 42 === (int) get_field( 'hero', $post_id )['number'], 'update_field()/update_sub_field() on sub fields update the array' );
